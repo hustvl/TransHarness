@@ -1,0 +1,91 @@
+{
+  "name": "transharness-glm-flash-terminus-2",
+  "parent": "base-harness",
+  "slots": {
+    "agent_loop": [
+      "plugins/requirement-wording-as-acceptance-test.py",
+      "plugins/silent-wait-loop.py",
+      "plugins/derive-scope-from-repository.py",
+      "plugins/terminal-view-guard.py",
+      "plugins/enumerate-real-state-for-quantified-requirements.py",
+      "plugins/incomplete-capture.py",
+      "plugins/stale-screen-wait.py",
+      "plugins/examples-as-acceptance-checks.py",
+      "plugins/verify-added-checks-ran.py"
+    ],
+    "observation": [],
+    "tools": [],
+    "context_mgmt": [],
+    "completion": []
+  },
+  "plugin_sha256": {
+    "plugins/requirement-wording-as-acceptance-test.py": "22cc14560a2b574ce7639d9f021086c354e0bad22ee251b9fb951a484521ed80",
+    "plugins/silent-wait-loop.py": "b7e57b5206685fba1d6e2d9e86fecc873d7c8febf9e9d51b699a220e817b8b7e",
+    "plugins/derive-scope-from-repository.py": "03fb92113873eb07ba62d4df60420b397ceeecfdb8fd3df49f0d7c0c256fbb33",
+    "plugins/terminal-view-guard.py": "90d4e1fc96a717d84d93c7920eedcf53846ef0402d1b20cb05a2b6013842fb90",
+    "plugins/enumerate-real-state-for-quantified-requirements.py": "a1e6cafc5974279559290ca047dfe6ba04d56405ef3468fe92eb97200f3b5fe2",
+    "plugins/incomplete-capture.py": "06b4af6cfb22987d36b2c415b6f3b0a4d04cff1c23fa4e732a3294994a69a6f4",
+    "plugins/stale-screen-wait.py": "00dd6936da79c8c6e37c1345ad4aeae87e40e91585e0b5bf7828f283caf1d050",
+    "plugins/examples-as-acceptance-checks.py": "fb881fa5ac95820189ae9b2d259aea28544f6eab01953dd0c133842893f214ab",
+    "plugins/verify-added-checks-ran.py": "cb53f8a8b92289022894e63dfc3986b6f2e64ddd14742add0bf0ad98f0f0d133"
+  },
+  "policies": [
+    {
+      "name": "requirement-wording-as-acceptance-test",
+      "slot": "agent_loop",
+      "path": "plugins/requirement-wording-as-acceptance-test.py"
+    },
+    {
+      "name": "silent-wait-loop",
+      "slot": "agent_loop",
+      "path": "plugins/silent-wait-loop.py"
+    },
+    {
+      "name": "derive-scope-from-repository",
+      "slot": "agent_loop",
+      "path": "plugins/derive-scope-from-repository.py"
+    },
+    {
+      "name": "terminal-view-guard",
+      "slot": "agent_loop",
+      "path": "plugins/terminal-view-guard.py"
+    },
+    {
+      "name": "enumerate-real-state-for-quantified-requirements",
+      "slot": "agent_loop",
+      "path": "plugins/enumerate-real-state-for-quantified-requirements.py"
+    },
+    {
+      "name": "incomplete-capture",
+      "slot": "agent_loop",
+      "path": "plugins/incomplete-capture.py"
+    },
+    {
+      "name": "stale-screen-wait",
+      "slot": "agent_loop",
+      "path": "plugins/stale-screen-wait.py"
+    },
+    {
+      "name": "examples-as-acceptance-checks",
+      "slot": "agent_loop",
+      "path": "plugins/examples-as-acceptance-checks.py"
+    },
+    {
+      "name": "verify-added-checks-ran",
+      "slot": "agent_loop",
+      "path": "plugins/verify-added-checks-ran.py"
+    }
+  ],
+  "policy_order": [
+    "plugins/requirement-wording-as-acceptance-test.py",
+    "plugins/silent-wait-loop.py",
+    "plugins/derive-scope-from-repository.py",
+    "plugins/terminal-view-guard.py",
+    "plugins/enumerate-real-state-for-quantified-requirements.py",
+    "plugins/incomplete-capture.py",
+    "plugins/stale-screen-wait.py",
+    "plugins/examples-as-acceptance-checks.py",
+    "plugins/verify-added-checks-ran.py"
+  ],
+  "harness": "terminus-2"
+}

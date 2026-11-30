@@ -1,0 +1,22 @@
+{
+  "name": "transharness-glm-flash-zcode",
+  "bundle_id": "transharness-glm-flash-zcode",
+  "parent_bundle": "base-harness",
+  "changed_module": null,
+  "changed_variant": null,
+  "modules": {
+    "agent_loop": [],
+    "observation": [
+      "requirements-derived-checks",
+      "scope-triage-on-failing-tests"
+    ],
+    "tools": [],
+    "context_mgmt": [],
+    "completion": []
+  },
+  "files": {
+    "library/observation/requirements-derived-checks.ts": "872ebcb3bfc6c3b34fdfbfa4ea137ba09a4d6bad2434394b81c246ad022e734c",
+    "library/observation/scope-triage-on-failing-tests.ts": "dc3b1a4595ae2bc9d2964d06f0c5b4530d35a6115c5e5f09366edd53432e8ff3"
+  },
+  "harness": "zcode"
+}

@@ -1,0 +1,16 @@
+{
+  "n_attempts": 3,
+  "n_concurrent_trials": 1,
+  "retry": {"max_retries": 0},
+  "agents": [{
+    "import_path": "transharness.evaluation.terminus_agent:TransHarnessTerminusAgent",
+    "model_name": "deepseek/deepseek-flash",
+    "kwargs": {
+      "max_turns": 10000,
+      "store_all_messages": true,
+      "worker_image": "transharness-worker:latest",
+      "llm_call_kwargs": {"reasoning_effort": "max"}
+    }
+  }],
+  "environment": {"type": "docker", "delete": true, "force_build": false}
+}

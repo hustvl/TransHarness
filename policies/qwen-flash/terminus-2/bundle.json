@@ -1,0 +1,43 @@
+{
+  "name": "transharness-qwen-flash-terminus-2",
+  "parent": "base-harness",
+  "slots": {
+    "agent_loop": [
+      "plugins/draft-then-verify.py",
+      "plugins/write-your-change-now.py",
+      "plugins/write-first-draft.py"
+    ],
+    "observation": [],
+    "tools": [],
+    "context_mgmt": [],
+    "completion": []
+  },
+  "plugin_sha256": {
+    "plugins/draft-then-verify.py": "cfa24956e8685ec9e877eda923ed6fe6777dd9e64ffcaa47479452b23da53eab",
+    "plugins/write-your-change-now.py": "9ee4b8ab9eb44e1d0ba5c6a72fec9eab05e2185fc063903d479542f696ecf5f0",
+    "plugins/write-first-draft.py": "3bf25188af6eec43aee630ef861ef749673a54d8e75dc3c7e48e5a4165927545"
+  },
+  "policies": [
+    {
+      "name": "draft-then-verify",
+      "slot": "agent_loop",
+      "path": "plugins/draft-then-verify.py"
+    },
+    {
+      "name": "write-your-change-now",
+      "slot": "agent_loop",
+      "path": "plugins/write-your-change-now.py"
+    },
+    {
+      "name": "write-first-draft",
+      "slot": "agent_loop",
+      "path": "plugins/write-first-draft.py"
+    }
+  ],
+  "policy_order": [
+    "plugins/draft-then-verify.py",
+    "plugins/write-your-change-now.py",
+    "plugins/write-first-draft.py"
+  ],
+  "harness": "terminus-2"
+}

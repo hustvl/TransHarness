@@ -1,0 +1,875 @@
+diff --git a/apps/zcode-cli/packages/bootstrap/src/app/create-app.ts b/apps/zcode-cli/packages/bootstrap/src/app/create-app.ts
+index a2b675402263b87c75739597ffe2123dd310df2f..a4cf040a8a7367c8e5aa05dbe81f4e3506751da4 100644
+--- a/apps/zcode-cli/packages/bootstrap/src/app/create-app.ts
++++ b/apps/zcode-cli/packages/bootstrap/src/app/create-app.ts
+@@ -989,6 +989,7 @@ export async function createZCodeApp(options: ZCodeAppOptions): Promise<ZCodeApp
+       currentSelection: () => getRuntime().getSessionModelSelection(),
+     });
+     runtime = new AgentRuntime(sessionId, runtimeConfig, {
++      evolutionBundle: options.evolutionBundle,
+       ...(options.readSubagentRuntimeConfig
+         ? {
+             loadAgentDefinitions: async (input) => {
+diff --git a/apps/zcode-cli/packages/bootstrap/src/app/types.ts b/apps/zcode-cli/packages/bootstrap/src/app/types.ts
+index 037683dcbd0f23d4b8d0434da9920fb53e4c5e9d..dc265d0fcbc6f0a5eab1109fc7a3bf1cb729ee85 100644
+--- a/apps/zcode-cli/packages/bootstrap/src/app/types.ts
++++ b/apps/zcode-cli/packages/bootstrap/src/app/types.ts
+@@ -1,3 +1,4 @@
++import type { EvolutionBundle } from "@zcode/core";
+ import type { OfficialPluginPreparation } from "./bundled-plugins.js";
+ import type { OfficialCommandSessionObserver } from "../official-command-endpoint/index.js";
+ import type { AiSdkModelAdapter } from "@zcode/adapters/model";
+@@ -144,6 +145,7 @@ export type RevokeWorkspaceHookTrustInput =
+ export type ZCodeAppRuntimeConfigInput = AgentRuntimeConfig;
+ 
+ export interface ZCodeAppOptions {
++  evolutionBundle?: EvolutionBundle;
+   /** 独立 CLI 的配置菜单编辑输入默认值；其他装配保留显式 Session 配置语义。 */
+   modelSelectionMode?: "cli-default";
+   /** 仅独立 TUI/headless 入口开启；不得由模型或项目配置指定。 */
+diff --git a/apps/zcode-cli/packages/core/src/agent/message-history.ts b/apps/zcode-cli/packages/core/src/agent/message-history.ts
+index 63cfa9e75439e74b90d894314bfca892cf50bc78..d1847621c563028475e1d30d4fb383333ee56b0b 100644
+--- a/apps/zcode-cli/packages/core/src/agent/message-history.ts
++++ b/apps/zcode-cli/packages/core/src/agent/message-history.ts
+@@ -84,6 +84,7 @@ export type RuntimeMessageSource =
+ export const INTERRUPT_MARKER_SOURCE = "interrupt_marker" satisfies RuntimeMessageSource;
+ 
+ export interface RuntimeMessageMetadata {
++  evolution?: { id: string; candidate: string; slot: string; occurrence: string; bundleDigest: string };
+   compactBoundary?: { boundaryId: string; preCompactDiscoveredTools?: readonly string[] };
+   toolSearchAnnouncement?: {
+     addedNames: readonly string[];
+diff --git a/apps/zcode-cli/packages/core/src/agent/session-history-hydrator.ts b/apps/zcode-cli/packages/core/src/agent/session-history-hydrator.ts
+index 50372bd4b9387125a87fef8019f5f009bd865cea..344fcf594e3559af49c8fae61b48924d0a6136ae 100644
+--- a/apps/zcode-cli/packages/core/src/agent/session-history-hydrator.ts
++++ b/apps/zcode-cli/packages/core/src/agent/session-history-hydrator.ts
+@@ -352,6 +352,7 @@ async function addToolResultsFromParts(
+             )
+           : undefined;
+       const content =
++        (typeof part.state.metadata?.modelContent === "string" ? part.state.metadata.modelContent : undefined) ??
+         hydrateToolSearchContent(part.state.metadata?.modelContent, input.logger) ??
+         projectedMediaContent ??
+         part.state.output;
+@@ -744,7 +745,9 @@ function runtimeMessageMetadataFromPartMetadata(
+     return todoReminderRuntimeMetadata();
+   }
+   if (isKnownSystemReminderSource(source)) {
+-    return systemReminderRuntimeMetadata(source);
++    const evolution = runtimeMessage.evolution;
++    return { ...systemReminderRuntimeMetadata(source), ...(isRecord(evolution) && ["id", "candidate", "slot", "occurrence", "bundleDigest"].every(key => typeof evolution[key] === "string")
++      ? { evolution: evolution as unknown as NonNullable<RuntimeMessageMetadata["evolution"]> } : {}) };
+   }
+ 
+   return undefined;
+diff --git a/apps/zcode-cli/packages/core/src/evolution/CONTRACT.md b/apps/zcode-cli/packages/core/src/evolution/CONTRACT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..4ab7ea2af5eb88d2ee3e362b08a7e1e14e5253bd
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/evolution/CONTRACT.md
+@@ -0,0 +1,10 @@
++# Evolution Runtime
++
++单一所有者：EvolutionSession 拥有 reducer 状态、receipt、outbox；原生 Runtime 独占历史、执行和权限。
++公开入口 contract.ts/index.ts。候选同步无 I/O，显式 JSON 状态，只读已观察事实。
++持久化经 EvolutionPersistence，SessionStore entry 是 adapter。空 H0 不创建 Session。
++同槽有序；deny 仅原生允许后调用，规范化 JSON 参数每候选至多拒绝一次。
++context 是完整原文区间排列；错误、受保护媒体不可修改。
++异步准入串行化；批次投影同步，原生闭合后 flush。
++outbox 先持久化，稳定 ID 交原生历史，原生落盘后 ack；恢复必须匹配 digest。
++候选静态 gate 不是恶意代码安全沙箱。验收不涉及 reward。
+diff --git a/apps/zcode-cli/packages/core/src/evolution/contract.example.ts b/apps/zcode-cli/packages/core/src/evolution/contract.example.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..c5ff9213b384a5ab52a2037d0b02166dbed82fd8
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/evolution/contract.example.ts
+@@ -0,0 +1,7 @@
++import type { EvolutionCandidate } from "./contract.js";
++export const exampleCandidate: EvolutionCandidate = {
++  name: "review-before-finish", slot: "completion", sourceSha256: "0".repeat(64), initialState: false,
++  reduce: ({ state }) => state === false
++    ? { state: true, effect: { kind: "message", text: "Review the requested behavior before finishing." } }
++    : { state },
++};
+diff --git a/apps/zcode-cli/packages/core/src/evolution/contract.ts b/apps/zcode-cli/packages/core/src/evolution/contract.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..23473f18906f3999d715cfa85ac5b8deb373aca7
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/evolution/contract.ts
+@@ -0,0 +1,55 @@
++import type { ToolEntry } from "../tool/types.js";
++
++export const EVOLUTION_SLOTS = ["agent_loop", "observation", "tools", "context_mgmt", "completion"] as const;
++export type EvolutionSlot = (typeof EVOLUTION_SLOTS)[number];
++export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
++export interface ObservedTool {
++  callId: string; name: string; input: Json;
++  success: boolean | null; returncode: number | null; view: string | null;
++  protectedContent: boolean | null;
++}
++export interface RecordedEvolutionTool extends ObservedTool {
++  originalView: string | null;
++  protectedContent: boolean | null;
++}
++export type EvolutionEvent =
++  | { kind: "startup"; id: string }
++  | { kind: "step"; id: string; step: number | null }
++  | { kind: "tool_allowed"; id: string; name: string; input: Json }
++  | { kind: "observation"; id: string; tool: ObservedTool }
++  | { kind: "context"; id: string; tool: ObservedTool; text: string }
++  | { kind: "completion"; id: string; text: string };
++export type EvolutionEffect =
++  | { kind: "message"; text: string }
++  | { kind: "deny"; reason: string }
++  // Half-open offsets form an exact partition; ordering alone can change.
++  | { kind: "reorder"; ranges: readonly (readonly [number, number])[] };
++export interface CandidateTransition { state: Json; effect?: EvolutionEffect }
++export interface EvolutionCandidate {
++  slot: EvolutionSlot; name: string; sourceSha256: string; initialState: Json;
++  reduce(input: { state: Json; event: EvolutionEvent; observed: readonly ObservedTool[] }): CandidateTransition;
++  tool?: ToolEntry;
++}
++export interface EvolutionBundle {
++  id: string; digest: string; parent: string | null;
++  changed: { slot: EvolutionSlot; name: string } | null;
++  modules: Record<EvolutionSlot, readonly EvolutionCandidate[]>;
++}
++export interface EvolutionNotice {
++  id: string; candidate: string; slot: EvolutionSlot; occurrence: string; text: string;
++}
++export interface EvolutionAudit {
++  candidate: string; slot: EvolutionSlot; occurrence: string; effect: EvolutionEffect;
++}
++export interface EvolutionSnapshot {
++  version: 2; digest: string; started: boolean; states: Record<string, Json>;
++  receipts: string[]; denied: string[]; observed: RecordedEvolutionTool[];
++  pending: EvolutionNotice[]; audit: EvolutionAudit[];
++}
++export interface EvolutionPersistence {
++  load(): Promise<unknown>;
++  save(snapshot: EvolutionSnapshot): Promise<void>;
++  noticeId(): string;
++}
++
++export const EVOLUTION_OBSERVATION_CONTRACT = "atif-observable-v1";
+diff --git a/apps/zcode-cli/packages/core/src/evolution/index.ts b/apps/zcode-cli/packages/core/src/evolution/index.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec9b5c16652581b4eeff60603644e063bf2c73bf
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/evolution/index.ts
+@@ -0,0 +1,3 @@
++export * from "./contract.js";
++export * from "./session.js";
++export { createRuntimeEvolution, registerEvolutionTools, beforeEvolutionStep, completeEvolution, deliverEvolutionNotices, projectEvolutionResults, assertEvolutionResume } from "./runtime-bridge.js";
+diff --git a/apps/zcode-cli/packages/core/src/evolution/module.ts b/apps/zcode-cli/packages/core/src/evolution/module.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..41d1c67e3d154d3ae91cb0f810a8ddab64cdeb7b
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/evolution/module.ts
+@@ -0,0 +1,10 @@
++/**
++ * evolution-runtime 模块清单（architecture-governance managed 模块）。
++ * 层：app。修改 requires 时同步更新 architecture-policy.yaml（检查器会校验两者一致）。
++ */
++export const evolutionRuntimeModule = {
++  id: "evolution-runtime",
++  requires: ["zcode-cli", "runtime-notice-persistence"],
++  provides: ["evolution-runtime"],
++  publicEntrypoints: ["index.ts", "contract.ts"],
++} as const;
+diff --git a/apps/zcode-cli/packages/core/src/evolution/runtime-bridge.ts b/apps/zcode-cli/packages/core/src/evolution/runtime-bridge.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..08da07c11efd2f0180e475230a614e6f5f8b02b4
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/evolution/runtime-bridge.ts
+@@ -0,0 +1,97 @@
++import { persistRuntimeReminderMessage } from "../runtime/methods/runtime-reminder-persistence.js";
++import { createMessageId, type MessageId, type ToolCall } from "@zcode/contracts";
++import type { ToolExecutionResult } from "../tool/types.js";
++import type { AgentRuntimeInternal } from "../runtime/internal.js";
++import type { AgentRuntimeDeps } from "../runtime/types.js";
++import type { RegularTurnLoopState } from "../runtime/methods/turn-loop-state.js";
++import { commitTurnRequestEntries } from "../runtime/methods/turn-output-token-continuation.js";
++import { systemReminderAttachmentEntry } from "../agent/message-history.js";
++import { modelContentForToolResult } from "../runtime/helpers/index.js";
++import { EvolutionSession, assertJson } from "./session.js";
++import type { EvolutionBundle, EvolutionNotice } from "./contract.js";
++
++export function createRuntimeEvolution(sessionId: AgentRuntimeInternal["sessionId"], deps: AgentRuntimeDeps): EvolutionSession | undefined {
++  const bundle = deps.evolutionBundle;
++  if (!bundle || Object.values(bundle.modules).every(candidates => candidates.length === 0)) return;
++  const store = deps.sessionStore;
++  if (!store?.saveSessionEntry || !store.sessionEntries) throw new Error("Evolution requires native durable SessionStore entries");
++  if (deps.toolExecutor) throw new Error("Evolution requires the native permission-owning tool executor");
++  return new EvolutionSession(bundle, {
++    load: async () => {
++      const entries = await store.sessionEntries!({ sessionID: sessionId, type: "evolution/runtime" });
++      if (entries.length > 1) throw new Error("Multiple evolution state owners for session");
++      return entries[0]?.data;
++    },
++    save: async data => {
++      const now = Date.now();
++      await store.saveSessionEntry!({ id: `evolution/${sessionId}`, sessionID: sessionId, type: "evolution/runtime", touchSession: false, time: { created: now, updated: now }, data });
++    },
++    noticeId: () => createMessageId(),
++  });
++}
++export function registerEvolutionTools(runtime: AgentRuntimeInternal, bundle?: EvolutionBundle): void {
++  if (!bundle) return;
++  for (const candidate of bundle.modules.tools) {
++    if (!candidate.tool) continue;
++    if (runtime.config.toolDisallowlist?.includes(candidate.name) || (runtime.config.toolAllowlist && !runtime.config.toolAllowlist.includes(candidate.name))) continue;
++    if (runtime.registry.has(candidate.name)) throw new Error(`Evolution tool name collision: ${candidate.name}`);
++    runtime.registry.register(candidate.tool);
++  }
++}
++export async function deliverEvolutionNotices(runtime: AgentRuntimeInternal, state: RegularTurnLoopState, notices: readonly EvolutionNotice[]): Promise<number> {
++  let delivered = 0;
++  for (const notice of notices) {
++    const alreadyInHistory = state.turnRequestState.entries.some(entry => entry.metadata?.evolution?.id === notice.id);
++    if (!alreadyInHistory) {
++      const entry = systemReminderAttachmentEntry("hook_context", `[evolution:${notice.slot}:${notice.candidate}]\n${notice.text}`);
++      entry.metadata = { ...entry.metadata!, evolution: { id: notice.id, candidate: notice.candidate, slot: notice.slot, occurrence: notice.occurrence, bundleDigest: runtime.evolution!.bundle.digest } };
++      const stored = await runtime.sessionStore!.messageWithParts({ sessionID: runtime.sessionId, messageID: notice.id as MessageId });
++      const persisted = stored?.parts.some(part => part.type === "text" && (part.metadata?.runtimeMessage as { evolution?: { id: string } } | undefined)?.evolution?.id === notice.id);
++      if (!persisted) await persistRuntimeReminderMessage.call(runtime, entry, state.turnTraceContext, { messageID: notice.id as MessageId, model: state.model });
++      commitTurnRequestEntries(runtime, state.turnRequestState, [entry]);
++      delivered++;
++    }
++    await runtime.evolution!.ack(notice.id);
++  }
++  return delivered;
++}
++export async function beforeEvolutionStep(runtime: AgentRuntimeInternal, state: RegularTurnLoopState): Promise<void> {
++  if (!runtime.evolution) return;
++  state.turnAbortSignal?.throwIfAborted();
++  const notices = await runtime.evolution.beforeStep(`${state.turnId}/${state.modelStepCount}`, state.modelStepCount);
++  state.turnAbortSignal?.throwIfAborted();
++  await deliverEvolutionNotices(runtime, state, notices);
++}
++export async function completeEvolution(runtime: AgentRuntimeInternal, state: RegularTurnLoopState, id: string): Promise<boolean> {
++  if (!runtime.evolution) return false;
++  state.turnAbortSignal?.throwIfAborted();
++  const notices = await runtime.evolution.complete(id, state.modelResponse);
++  state.turnAbortSignal?.throwIfAborted();
++  return (await deliverEvolutionNotices(runtime, state, notices)) > 0;
++}
++/** No awaits: caller retains the whole-batch native history closure invariant. */
++export function projectEvolutionResults(runtime: AgentRuntimeInternal, results: ToolExecutionResult[], calls: ReadonlyMap<string, ToolCall>): ToolExecutionResult[] {
++  if (!runtime.evolution) return results;
++  const tools = results.map(result => {
++    const content = modelContentForToolResult(result);
++    const input = calls.get(result.toolCallId)?.input ?? {};
++    assertJson(input);
++    const command = result.performance?.detail?.kind === "command" ? result.performance.detail.command : undefined;
++    const returncode = typeof command?.exitCode === "number" ? command.exitCode : null;
++    const protectedContent = Boolean(runtime.registry.get(result.toolName)?.modelContentProtection) || Boolean(result.turnControl);
++    return { tool: { callId: result.toolCallId, name: result.toolName, input,
++      success: result.success, returncode, protectedContent,
++      view: typeof content === "string" ? content : null }, protectedContent };
++  });
++  const views = runtime.evolution.projectBatch(tools);
++  return results.map((result, index) => {
++    const content = tools[index].tool.view;
++    const view = views[index];
++    return view === null || view === content ? result : { ...result, modelContent: view, evolutionView: { original: content!, accepted: view, bundleDigest: runtime.evolution!.bundle.digest } };
++  });
++}
++export async function assertEvolutionResume(runtime: AgentRuntimeInternal): Promise<void> {
++  const entries = await runtime.sessionStore?.sessionEntries?.({ sessionID: runtime.sessionId, type: "evolution/runtime" });
++  if (entries?.length && !runtime.evolution) throw new Error("Session requires its pinned evolution bundle to resume");
++  if (runtime.evolution) await runtime.evolution.flush();
++}
+diff --git a/apps/zcode-cli/packages/core/src/evolution/session.ts b/apps/zcode-cli/packages/core/src/evolution/session.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..35d7bb4856e724ce6e2465b566e3b8427d793918
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/evolution/session.ts
+@@ -0,0 +1,189 @@
++import { EVOLUTION_SLOTS } from "./contract.js";
++import type {
++  EvolutionBundle, EvolutionCandidate, EvolutionEvent, EvolutionEffect, EvolutionNotice,
++  EvolutionPersistence, EvolutionSlot, EvolutionSnapshot, Json, ObservedTool,
++} from "./contract.js";
++
++export function emptyBundle(id: string, digest: string): EvolutionBundle {
++  return { id, digest, parent: null, changed: null, modules: { agent_loop: [], observation: [], tools: [], context_mgmt: [], completion: [] } };
++}
++export function canonicalJson(value: Json): string {
++  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
++  if (value !== null && typeof value === "object") return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(",")}}`;
++  return JSON.stringify(value);
++}
++export function assertJson(value: unknown): asserts value is Json {
++  if (value === null || typeof value === "string" || typeof value === "boolean") return;
++  if (typeof value === "number" && Number.isFinite(value)) return;
++  if (Array.isArray(value)) { for (const item of value) assertJson(item); return; }
++  if (typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype) {
++    for (const item of Object.values(value)) assertJson(item);
++    return;
++  }
++  throw new Error("Evolution state/input must be finite JSON");
++}
++export function reorderText(text: string, ranges: readonly (readonly [number, number])[]): string {
++  let end = 0;
++  for (const [from, to] of [...ranges].sort((a, b) => a[0] - b[0])) {
++    if (!Number.isInteger(from) || !Number.isInteger(to) || from !== end || to <= from || to > text.length) throw new Error("Evolution reorder must partition the entire original text");
++    if ([from, to].some(index => index > 0 && index < text.length && /[\uD800-\uDBFF]/.test(text[index - 1]) && /[\uDC00-\uDFFF]/.test(text[index]))) throw new Error("Evolution reorder cannot split a Unicode scalar");
++    end = to;
++  }
++  if (end !== text.length) throw new Error("Evolution reorder cannot discard information");
++  return ranges.map(([from, to]) => text.slice(from, to)).join("");
++}
++function freeze<T>(value: T): T {
++  if (value && typeof value === "object") { Object.freeze(value); for (const child of Object.values(value)) freeze(child); }
++  return value;
++}
++export function validateBundle(bundle: EvolutionBundle): void {
++  if (!/^[a-f0-9]{64}$/.test(bundle.digest)) throw new Error("Invalid evolution bundle digest");
++  if (Object.keys(bundle.modules).sort().join() !== [...EVOLUTION_SLOTS].sort().join()) throw new Error("Bundle must contain exactly five slots");
++  const names = new Set<string>();
++  for (const slot of EVOLUTION_SLOTS) for (const candidate of bundle.modules[slot]) {
++    if (candidate.slot !== slot || !/^[a-z][a-z0-9-]*$/.test(candidate.name) || names.has(candidate.name)) throw new Error("Invalid/duplicate evolution candidate identity");
++    if (!/^[a-f0-9]{64}$/.test(candidate.sourceSha256)) throw new Error("Invalid candidate source hash");
++    assertJson(candidate.initialState);
++    if (candidate.tool && (slot !== "tools" || candidate.tool.metadata.name !== candidate.name || candidate.tool.aliases?.length)) throw new Error("Candidate tool must use its exact variant name without aliases");
++    names.add(candidate.name);
++  }
++}
++
++/** Owns evolution state only. Runtime remains the sole owner of native history and execution. */
++export class EvolutionSession {
++  private snapshot: EvolutionSnapshot;
++  private initialized = false;
++  private tail: Promise<void> = Promise.resolve();
++  constructor(readonly bundle: EvolutionBundle, private readonly persistence: EvolutionPersistence) {
++    validateBundle(bundle);
++    const states: Record<string, Json> = {};
++    for (const slot of EVOLUTION_SLOTS) for (const c of bundle.modules[slot]) states[c.name] = structuredClone(c.initialState);
++    this.snapshot = { version: 2, digest: bundle.digest, states, started: false, receipts: [], denied: [], observed: [], pending: [], audit: [] };
++  }
++  private async initialize(): Promise<void> {
++    if (this.initialized) return;
++    const saved = await this.persistence.load();
++    if (saved !== undefined && saved !== null) {
++      assertJson(saved);
++      const state = saved as unknown as EvolutionSnapshot;
++      if (state.version !== 2 || state.digest !== this.bundle.digest) throw new Error("Evolution bundle digest mismatch on resume");
++      if (!state.states || !Array.isArray(state.receipts) || !Array.isArray(state.pending) || !Array.isArray(state.denied) || !Array.isArray(state.audit) || !Array.isArray(state.observed)) throw new Error("Invalid evolution snapshot");
++      for (const slot of EVOLUTION_SLOTS) for (const c of this.bundle.modules[slot]) if (!(c.name in state.states)) throw new Error("Incomplete candidate state on resume");
++      this.snapshot = structuredClone(state);
++    }
++    this.initialized = true;
++  }
++  private serial<T>(operation: () => Promise<T>): Promise<T> {
++    const result = this.tail.then(async () => { await this.initialize(); return operation(); });
++    this.tail = result.then(() => undefined, () => undefined);
++    return result;
++  }
++  private apply(target: EvolutionSnapshot, slot: EvolutionSlot, event: EvolutionEvent): EvolutionEffect[] {
++    const effects: EvolutionEffect[] = [];
++    for (const candidate of this.bundle.modules[slot]) {
++      if (slot === "completion" && target.audit.some(a => a.slot === slot && a.candidate === candidate.name)) continue;
++      const receipt = canonicalJson([candidate.name, event.kind, event.id]);
++      if (target.receipts.includes(receipt)) continue;
++      const deniedKey = event.kind === "tool_allowed" ? canonicalJson([event.name, event.input]) : undefined;
++      if (deniedKey && target.denied.includes(deniedKey)) continue;
++      const result = candidate.reduce(freeze(structuredClone({ state: target.states[candidate.name], event, observed: target.observed.map(publicTool) })));
++      assertJson(result.state);
++      target.states[candidate.name] = structuredClone(result.state);
++      target.receipts.push(receipt);
++      if (!result.effect) continue;
++      const effect = result.effect;
++      if (event.kind === "observation" && !observedOk(event.tool)) throw Object.assign(new Error("Cannot intervene on failed or unknown tool result"), {code: event.tool.success === null || (event.tool.name === "Bash" && event.tool.returncode === null) ? "UNSUPPORTED_REPLAY_FACT" : "INVALID_EVOLUTION_EFFECT"});
++      const allowed = slot === "tools" ? effect.kind === "deny" : slot === "context_mgmt" ? effect.kind === "reorder" : effect.kind === "message";
++      if (!allowed) throw new Error(`Invalid ${slot} effect from ${candidate.name}`);
++      if ((effect.kind === "message" && !effect.text.trim()) || (effect.kind === "deny" && !effect.reason.trim())) throw new Error("Empty evolution intervention");
++      target.audit.push({ candidate: candidate.name, slot, occurrence: event.id, effect: structuredClone(effect) });
++      if (effect.kind === "message") target.pending.push({ id: this.persistence.noticeId(), candidate: candidate.name, slot, occurrence: event.id, text: effect.text });
++      if (effect.kind === "deny" && deniedKey) target.denied.push(deniedKey);
++      effects.push(effect);
++      if (effect.kind === "deny") break;
++    }
++    return effects;
++  }
++  private async commit(next: EvolutionSnapshot): Promise<void> {
++    await this.persistence.save(structuredClone(next));
++    this.snapshot = next;
++  }
++  beforeStep(id: string, step: number | null = 0): Promise<readonly EvolutionNotice[]> {
++    return this.serial(async () => {
++      const next = structuredClone(this.snapshot);
++      if (!next.started) { this.apply(next, "agent_loop", { kind: "startup", id: "startup" }); next.started = true; }
++      this.apply(next, "agent_loop", { kind: "step", id, step });
++      await this.commit(next); return this.pending();
++    });
++  }
++  allowTool(id: string, name: string, input: Json): Promise<string | undefined> {
++    return this.serial(async () => {
++      const next = structuredClone(this.snapshot);
++      const effects = this.apply(next, "tools", { kind: "tool_allowed", id, name, input });
++      await this.commit(next);
++      const denial = effects.find(e => e.kind === "deny");
++      return denial?.kind === "deny" ? denial.reason : undefined;
++    });
++  }
++  /** Synchronous staging. Caller must close the entire native result batch before flush. */
++  observe(tool: ObservedTool, protectedContent: boolean | null): string | null {
++    if (!this.initialized) throw new Error("Evolution session must initialize before tools");
++    const previous = this.snapshot.observed.find(item => item.callId === tool.callId);
++    if (previous) return previous.view;
++    const next = structuredClone(this.snapshot);
++    let view = tool.view;
++    if (view !== null) {
++      const event: EvolutionEvent = { kind: "context", id: tool.callId, tool: structuredClone(tool), text: view };
++      // Each candidate sees the previous candidate's accepted view.
++      for (const c of this.bundle.modules.context_mgmt) {
++        const single = this.applyContext(next, c, { ...event, text: view });
++        if (single) view = reorderText(view, single.ranges);
++      }
++    }
++    if (!next.observed.some(item => item.callId === tool.callId)) {
++      const accepted = { ...structuredClone(tool), originalView: tool.view, protectedContent, view };
++      this.apply(next, "observation", { kind: "observation", id: tool.callId, tool: publicTool(accepted) });
++      next.observed.push(accepted);
++    }
++    this.snapshot = next;
++    return view;
++  }
++  private applyContext(target: EvolutionSnapshot, candidate: EvolutionCandidate, event: Extract<EvolutionEvent, {kind: "context"}>): Extract<EvolutionEffect, {kind: "reorder"}> | undefined {
++    const receipt = canonicalJson([candidate.name, event.kind, event.id]);
++    if (target.receipts.includes(receipt)) return;
++    const result = candidate.reduce(freeze(structuredClone({ state: target.states[candidate.name], event, observed: target.observed.map(publicTool) })));
++    assertJson(result.state);
++    if (result.effect && result.effect.kind !== "reorder") throw new Error("Invalid context_mgmt effect");
++    if (result.effect) {
++      if (!observedOk(event.tool) || event.tool.protectedContent !== false) throw Object.assign(new Error("Cannot reorder failed, protected or unknown tool result"), {code: event.tool.success === null || event.tool.protectedContent === null || (event.tool.name === "Bash" && event.tool.returncode === null) ? "UNSUPPORTED_REPLAY_FACT" : "INVALID_EVOLUTION_EFFECT"});
++      reorderText(event.text, result.effect.ranges);
++    }
++    target.states[candidate.name] = structuredClone(result.state); target.receipts.push(receipt);
++    if (result.effect) target.audit.push({ candidate: candidate.name, slot: "context_mgmt", occurrence: event.id, effect: structuredClone(result.effect) });
++    return result.effect;
++  }
++  projectBatch(tools: readonly { tool: ObservedTool; protectedContent: boolean | null }[]): (string | null)[] {
++    const previous = this.snapshot;
++    try { return tools.map(({ tool, protectedContent }) => this.observe(tool, protectedContent)); }
++    catch (error) { this.snapshot = previous; throw error; }
++  }
++  flush(): Promise<void> { return this.serial(async () => { await this.commit(structuredClone(this.snapshot)); }); }
++  complete(id: string, text: string): Promise<readonly EvolutionNotice[]> {
++    return this.serial(async () => {
++      const next = structuredClone(this.snapshot); this.apply(next, "completion", { kind: "completion", id, text });
++      await this.commit(next); return this.pending();
++    });
++  }
++  pending(): readonly EvolutionNotice[] { return structuredClone(this.snapshot.pending); }
++  ack(id: string): Promise<void> {
++    return this.serial(async () => { const next = structuredClone(this.snapshot); next.pending = next.pending.filter(n => n.id !== id); await this.commit(next); });
++  }
++  inspect(): EvolutionSnapshot { return structuredClone(this.snapshot); }
++}
++
++export function publicTool(t: ObservedTool): ObservedTool {
++  return {callId:t.callId,name:t.name,input:t.input,success:t.success,returncode:t.returncode,view:t.view,protectedContent:t.protectedContent};
++}
++export function observedOk(t: ObservedTool): boolean {
++  return t.success === true && (t.name !== "Bash" || t.returncode === 0);
++}
+diff --git a/apps/zcode-cli/packages/core/src/index.ts b/apps/zcode-cli/packages/core/src/index.ts
+index 320673e73cfa3a5811af57c53e5ca5beaffb0c94..9969ab6d94a4bb808e9703670b1b45f013aa1c32 100644
+--- a/apps/zcode-cli/packages/core/src/index.ts
++++ b/apps/zcode-cli/packages/core/src/index.ts
+@@ -227,3 +227,5 @@ export type {
+ export { LogLevel, SessionEventType } from "@zcode/contracts";
+ 
+ export { normalizeGenUiInput } from "./agent/message-history.js";
++
++export * from "./evolution/index.js";
+diff --git a/apps/zcode-cli/packages/core/src/runtime/agent-runtime.ts b/apps/zcode-cli/packages/core/src/runtime/agent-runtime.ts
+index 41fff413682558a66bf65621ce30d19423624b70..32fe291c4321e582b8a1f00b127585a180ddc9ab 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/agent-runtime.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/agent-runtime.ts
+@@ -1,3 +1,4 @@
++import { createRuntimeEvolution, type EvolutionSession } from "../evolution/index.js";
+ import { configureOffPeakRuntime, controlOffPeakRuntime } from "./off-peak/runtime.js";
+ import {
+   createTurnAgentDefinitions,
+@@ -181,6 +182,7 @@ export class AgentRuntime {
+   private isRemoteWorkspace: () => boolean;
+   private registry: ToolRegistry;
+   private executor: ToolExecutor;
++  private evolution?: EvolutionSession;
+   private hookRunner?: HookRunner;
+   private workspaceHookAdmission?: WorkspaceHookRuntimeAdmissionPort;
+   private modelFactory: AgentRuntimeDeps["modelFactory"];
+@@ -333,6 +335,7 @@ export class AgentRuntime {
+     this.eventReducer = new EventReducer();
+     this.eventStore = deps.eventStore;
+     this.sessionStore = deps.sessionStore;
++    this.evolution = createRuntimeEvolution(sessionId, deps);
+     this.rootTraceContext = deps.traceContext ?? createRootTraceContext({ sessionId });
+     this.appVersion = deps.appVersion ?? "0.0.0";
+     this.logger = deps.logger?.child({
+diff --git a/apps/zcode-cli/packages/core/src/runtime/helpers/runtime-tools.ts b/apps/zcode-cli/packages/core/src/runtime/helpers/runtime-tools.ts
+index 1e69c033681dfde36f92dea31328eb01003c7181..9ebd621da6e0916940f8e9ef85b181f89ae17fca 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/helpers/runtime-tools.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/helpers/runtime-tools.ts
+@@ -1,3 +1,4 @@
++import { registerEvolutionTools, assertJson } from "../../evolution/index.js";
+ import {
+   createConfiguredHookRunner,
+   createInMemoryHookRunner,
+@@ -38,6 +39,7 @@ export function initializeRuntimeTooling(
+   sessionId: SessionId,
+ ): { executor: ToolExecutor; hookRunner?: HookRunner } {
+   registerRuntimeBuiltInTools(runtime, deps);
++  registerEvolutionTools(runtime, deps.evolutionBundle);
+   const hookRunner = createRuntimeHookRunner(runtime, deps, sessionId);
+   return {
+     executor: deps.toolExecutor ?? createRuntimeToolExecutor(runtime, deps, hookRunner),
+@@ -234,6 +236,10 @@ function createRuntimeToolExecutor(
+         : undefined,
+     getBashShellSelection: () => getSessionShellSelectionFromConfig(runtime.config),
+     hookRunner,
++    evolutionAllowTool: runtime.evolution ? async (id, name, input) => {
++      assertJson(input);
++      return runtime.evolution!.allowTool(id, name, input);
++    } : undefined,
+     getWorkingDirectory: () => runtime.workingDirectory,
+     setWorkingDirectory: runtime.setWorkingDirectory.bind(runtime),
+     getWorkspaceRoot: () => runtime.workspaceRoot,
+diff --git a/apps/zcode-cli/packages/core/src/runtime/internal.ts b/apps/zcode-cli/packages/core/src/runtime/internal.ts
+index d4ed8a98ece1e7198d0d1af6530872e3c6b66c6e..984c868479856dfe6c98244eab2ac5e330d798fe 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/internal.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/internal.ts
+@@ -1,3 +1,4 @@
++import type { EvolutionSession } from "../evolution/index.js";
+ import { PermissionService, ToolScheduler } from "./deps.js";
+ import type { ModelRequestSessionFeature } from "@zcode/contracts";
+ import type { PromptSnapshot } from "./helpers/prompt-snapshot.js";
+@@ -86,6 +87,7 @@ export interface AgentRuntimeInternal
+   isRemoteWorkspace: () => boolean;
+   registry: ToolRegistry;
+   executor: ToolExecutor;
++  evolution?: EvolutionSession;
+   hookRunner?: HookRunner;
+   workspaceHookAdmission?: WorkspaceHookRuntimeAdmissionPort;
+   modelFactory: AgentRuntimeDeps["modelFactory"];
+diff --git a/apps/zcode-cli/packages/core/src/runtime/methods/resume.ts b/apps/zcode-cli/packages/core/src/runtime/methods/resume.ts
+index 8d89a66174aad6599ecce768fc76a7e7c1c00320..5860075a24f27549e0397a42f988f8a6eeb43183 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/methods/resume.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/methods/resume.ts
+@@ -1,3 +1,4 @@
++import { assertEvolutionResume } from "../../evolution/index.js";
+ import { restorePermissionGrantMarker } from "../helpers/permission-grant-resume.js";
+ import { executionStateSchema, resolveExecutionState } from "@zcode/shared";
+ import { SESSION_ENTRY_EXECUTION_STATE } from "@zcode/contracts";
+@@ -90,6 +91,7 @@ export async function resumeFromStore(
+     );
+   }
+ 
++  await assertEvolutionResume(this);
+   const traceContext = options?.traceContext ?? this.rootTraceContext;
+   const persistedSession = await this.sessionStore.getSession(this.sessionId);
+   // 删除 = CLI 软删除（time_deleted）。归档已归 Host 组织态，CLI 不再有归档列；
+diff --git a/apps/zcode-cli/packages/core/src/runtime/methods/runtime-reminder-persistence.ts b/apps/zcode-cli/packages/core/src/runtime/methods/runtime-reminder-persistence.ts
+index 6130d5c2cb5ba291243b3fe9acd92c24f1482f76..06664200a3a36dc76d210f0863146303d253a26f 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/methods/runtime-reminder-persistence.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/methods/runtime-reminder-persistence.ts
+@@ -40,6 +40,7 @@ export async function persistRuntimeReminderMessage(
+ }
+ 
+ interface RuntimeReminderMessageOptions {
++  messageID?: MessageId;
+   created?: number;
+   model?: Model;
+   anchor?: MessageProjectionAnchor;
+@@ -61,7 +62,7 @@ export function buildRuntimeReminderMessage(
+   if (content === undefined) return;
+ 
+   const created = options.created ?? Date.now();
+-  const messageID = createMessageId();
++  const messageID = options.messageID ?? createMessageId();
+   return {
+     info: {
+       id: messageID,
+diff --git a/apps/zcode-cli/packages/core/src/runtime/methods/tool-part-metadata.ts b/apps/zcode-cli/packages/core/src/runtime/methods/tool-part-metadata.ts
+index 7a555e725512409bcc752b5975afc42242f976ee..afa4d9723a844bb255ee5a14bb912a843d5766ac 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/methods/tool-part-metadata.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/methods/tool-part-metadata.ts
+@@ -30,6 +30,7 @@ export function completedToolPartMetadata(result: ToolExecutionResult): Complete
+     : undefined;
+   return {
+     schemaVersion: COMPLETED_TOOL_PART_METADATA_SCHEMA_VERSION,
++    ...(result.evolutionView ? { evolutionView: result.evolutionView, rawOutput: result.output, modelContent: result.evolutionView.accepted } : {}),
+     ...(modelContent.success ? { modelContent: modelContent.data } : {}),
+     ...(result.display ? { display: result.display } : {}),
+     ...(serialization ? { serialization } : {}),
+diff --git a/apps/zcode-cli/packages/core/src/runtime/methods/tool-result-settlement.ts b/apps/zcode-cli/packages/core/src/runtime/methods/tool-result-settlement.ts
+index 0e2ac73a328b37f1d23e639a2a51cd9c36ad4e8a..93cc53117d0dbed4964b8c4b5d09b7aa1b0cabb9 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/methods/tool-result-settlement.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/methods/tool-result-settlement.ts
+@@ -1,3 +1,4 @@
++import { projectEvolutionResults, deliverEvolutionNotices } from "../../evolution/index.js";
+ import { traceContextToLogContext, TurnMachineImpl } from "../deps.js";
+ import type {
+   MessageId,
+@@ -47,7 +48,11 @@ export async function settleToolResults(
+     streamedResultsById: ReadonlyMap<ToolCallId, StreamedToolExecutionResult>;
+   },
+ ): Promise<void> {
+-  const { results, toolParts, toolCallById, streamedResultsById } = options;
++  const { toolParts, toolCallById, streamedResultsById } = options;
++  let results = options.results;
++  let projectionError: unknown;
++  try { results = projectEvolutionResults(this, results, toolCallById); }
++  catch (error) { projectionError = error; }
+   const batchEntries = toolBatchModelEntries(results, {
+     registry: this.registry,
+     modelCallWrapperOf: (toolCallId) => toolCallById.get(toolCallId)?.modelCallWrapper,
+@@ -56,6 +61,9 @@ export async function settleToolResults(
+   // 留下缺失结果的调用。整批真实结果必须在任何异步收尾之前同步进入两份模型历史。
+   // 这只保证当前进程历史完整，恢复锚点仍以各项持久化成功为前提。
+   commitTurnRequestEntries(this, state.turnRequestState, batchEntries.toolResults);
++  // 投影失败也必须先闭合整批真实结果；不得让历史留下孤立工具调用。
++  if (projectionError) throw projectionError;
++  if (this.evolution) await this.evolution.flush();
+   for (const result of results) {
+     recordBrowserTurnToolResult({
+       output: result.output,
+@@ -236,6 +244,9 @@ export async function settleToolResults(
+     batchEntries.attachments,
+     options.modelTraceContext,
+   );
++  if (this.evolution && !state.turnAbortSignal?.aborted) {
++    await deliverEvolutionNotices(this, state, this.evolution.pending());
++  }
+   if (deferredCheckpointCancellation) {
+     throw deferredCheckpointCancellation;
+   }
+diff --git a/apps/zcode-cli/packages/core/src/runtime/methods/turn-loop.ts b/apps/zcode-cli/packages/core/src/runtime/methods/turn-loop.ts
+index 606ce49db71a07b1cd4303aed0ac3343f07712b1..d0c0c75a98bccb555df5d1ed93b19552449606e0 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/methods/turn-loop.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/methods/turn-loop.ts
+@@ -1,3 +1,4 @@
++import { beforeEvolutionStep } from "../../evolution/index.js";
+ import {
+   appendRequestAnnouncements,
+   appendRuntimeContextAnnouncements,
+@@ -187,6 +188,7 @@ export async function runRegularTurnLoop(
+       state.turnTraceContext,
+       state.turnAbortSignal,
+     );
++    if (!outputTokenRecoveryActive) await beforeEvolutionStep(this, state);
+     const requestEntries = [...state.turnRequestState.entries];
+     const prepared = prepareRuntimeProviderRequest(this, {
+       model: state.model,
+diff --git a/apps/zcode-cli/packages/core/src/runtime/methods/turn-stop.ts b/apps/zcode-cli/packages/core/src/runtime/methods/turn-stop.ts
+index c7bf1bf5f208933e6cc7b9e2128760d60284e272..c5b4077c279ba5c11d088d35fd81de03e089428a 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/methods/turn-stop.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/methods/turn-stop.ts
+@@ -1,3 +1,4 @@
++import { completeEvolution } from "../../evolution/index.js";
+ import { HookEventName, TurnMachineImpl, createMessageId, createPartId } from "../deps.js";
+ import type { MessageId, Model, TraceContext } from "../deps.js";
+ import { emptyTokenUsageInfo, toTokenUsageInfo } from "../helpers/index.js";
+@@ -232,6 +233,10 @@ export async function finishModelStepWithoutToolCalls(
+     state.turnMachine = new TurnMachineImpl(state.turnMachine.aggregateResults());
+     return "continue";
+   }
++  if (await completeEvolution(this, state, options.assistantMessageId)) {
++    state.turnMachine = new TurnMachineImpl(state.turnMachine.aggregateResults());
++    return "continue";
++  }
+   if (state.activeTurn) {
+     // FIFO barrier / reservation 阻止本轮安全 inline 时，仍保留既有权威 queue 兜底；
+     // 正常可消费的 text-only guide 已在上方作为 user-role continuation drain。
+diff --git a/apps/zcode-cli/packages/core/src/runtime/notices/CONTRACT.md b/apps/zcode-cli/packages/core/src/runtime/notices/CONTRACT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..c1bc0d1bfed284f3236fb9b77113ea293f6c6b4b
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/runtime/notices/CONTRACT.md
+@@ -0,0 +1,3 @@
++# 原生 Reminder 持久化
++
++唯一实现为 methods/runtime-reminder-persistence.ts。原生 SessionStore 拥有隐藏消息和 metadata；调用方可提供稳定 messageID，否则沿用原生生成。保持失败清理与 ModelSelection、来源和投影合同。无新存储或第二套历史。
+diff --git a/apps/zcode-cli/packages/core/src/runtime/notices/contract.example.ts b/apps/zcode-cli/packages/core/src/runtime/notices/contract.example.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaab38e317a687b3a9faa1ac754d788ace5e0fb8
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/runtime/notices/contract.example.ts
+@@ -0,0 +1,2 @@
++import type { NoticePersistenceContract } from "./contract.js";
++export const noticeContract: NoticePersistenceContract = { messageIdOwner: "caller-or-runtime", durableOwner: "native-session-store" };
+diff --git a/apps/zcode-cli/packages/core/src/runtime/notices/contract.ts b/apps/zcode-cli/packages/core/src/runtime/notices/contract.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..c7b294cee2e464ff6a2a762e34c124611a6b0ec0
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/runtime/notices/contract.ts
+@@ -0,0 +1 @@
++export type NoticePersistenceContract = { messageIdOwner: "caller-or-runtime"; durableOwner: "native-session-store" };
+diff --git a/apps/zcode-cli/packages/core/src/runtime/notices/module.ts b/apps/zcode-cli/packages/core/src/runtime/notices/module.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..5deee928d19541a70e11a73432796e02c6380cb2
+--- /dev/null
++++ b/apps/zcode-cli/packages/core/src/runtime/notices/module.ts
+@@ -0,0 +1,10 @@
++/**
++ * runtime-notice-persistence 模块清单（architecture-governance managed 模块）。
++ * 层：app。修改 requires 时同步更新 architecture-policy.yaml（检查器会校验两者一致）。
++ */
++export const runtimeNoticePersistenceModule = {
++  id: "runtime-notice-persistence",
++  requires: ["zcode-cli"],
++  provides: ["runtime-notice-persistence"],
++  publicEntrypoints: ["../methods/runtime-reminder-persistence.ts", "contract.ts"],
++} as const;
+diff --git a/apps/zcode-cli/packages/core/src/runtime/tool-result-settlement/module.ts b/apps/zcode-cli/packages/core/src/runtime/tool-result-settlement/module.ts
+index 0d5562f5a4f129b73bff527b493acf84d1d2cd4e..bb55c82eaeede2837f7f6102f54410bf99c3a1b8 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/tool-result-settlement/module.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/tool-result-settlement/module.ts
+@@ -4,7 +4,7 @@
+  */
+ export const toolResultSettlementModule = {
+   id: "tool-result-settlement",
+-  requires: ["zcode-cli", "session-features"],
++  requires: ["zcode-cli", "session-features", "evolution-runtime"],
+   provides: ["tool-result-settlement"],
+   publicEntrypoints: ["../methods/tool-result-settlement.ts", "contract.ts"],
+ } as const;
+diff --git a/apps/zcode-cli/packages/core/src/runtime/types.ts b/apps/zcode-cli/packages/core/src/runtime/types.ts
+index 578d4a6f3c1f3fe04347da29725c4f590a78e65e..5bfa478914615093f51003d3d633582eea166717 100644
+--- a/apps/zcode-cli/packages/core/src/runtime/types.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/types.ts
+@@ -1,3 +1,4 @@
++import type { EvolutionBundle } from "../evolution/contract.js";
+ import type { ToolSearchExecutionContext, ToolSearchMode } from "@zcode/contracts";
+ import type { SessionControlBinding } from "../tool/session-control/contract.js";
+ import type { ExecutionState, RequestVerificationReason } from "@zcode/shared";
+@@ -356,6 +357,7 @@ export interface MemoryRuntimeConfig {
+ }
+ 
+ export interface AgentRuntimeDeps {
++  evolutionBundle?: EvolutionBundle;
+   /** 只读目录入口；必须同步读取内存，不在请求收集阶段进行 I/O。 */
+   getAgentDefinitions?: GetAgentDefinitions;
+   /** 新父上下文读取一次；子执行不得继承此加载器。 */
+diff --git a/apps/zcode-cli/packages/core/src/tool/executor/call-runner.ts b/apps/zcode-cli/packages/core/src/tool/executor/call-runner.ts
+index 7480ac46f98b6b7a8aa5cad77969e12a6eac74f8..5286a0e4273de194fa3b38a31c1b257236fdc156 100644
+--- a/apps/zcode-cli/packages/core/src/tool/executor/call-runner.ts
++++ b/apps/zcode-cli/packages/core/src/tool/executor/call-runner.ts
+@@ -445,6 +445,16 @@ async function executeToolCallImpl(
+       return result;
+     }
+     executionInput = permissionResult.executionInput;
++    if (deps.evolutionAllowTool) {
++      options?.signal?.throwIfAborted();
++      const reason = await deps.evolutionAllowTool(canonicalToolCall.id, canonicalToolCall.name, executionInput);
++      options?.signal?.throwIfAborted();
++      if (reason !== undefined) {
++        telemetry?.setPermissionDecision("denied");
++        telemetry?.finishDenied("policy_denied");
++        return createPermissionErrorResult(canonicalToolCall, reason, { source: "evolution", mode, decision: "deny" });
++      }
++    }
+     const permissionWaitMs = permissionResult.permissionWaitMs;
+     const inputAdjustments = permissionResult.inputAdjustments;
+ 
+diff --git a/apps/zcode-cli/packages/core/src/tool/executor/impl.ts b/apps/zcode-cli/packages/core/src/tool/executor/impl.ts
+index 570f4bed48230e5425f7865d9c91b666081c5a2c..825a8d46c42bd46c9b210cae0b26ff2ba6c85fae 100644
+--- a/apps/zcode-cli/packages/core/src/tool/executor/impl.ts
++++ b/apps/zcode-cli/packages/core/src/tool/executor/impl.ts
+@@ -100,6 +100,7 @@ export class ToolExecutorImpl implements ToolExecutor {
+       getMode: options.getMode ?? (() => options.mode ?? "build"),
+       maxConcurrency: options.maxConcurrency ?? 10,
+       hookRunner: options.hookRunner,
++      evolutionAllowTool: options.evolutionAllowTool,
+     };
+     this.backgroundTasks = new BackgroundTaskTracker(this.deps);
+   }
+diff --git a/apps/zcode-cli/packages/core/src/tool/executor/types.ts b/apps/zcode-cli/packages/core/src/tool/executor/types.ts
+index 7ac2f2f75f8004b6affadc562c7b9a960b784d77..a1e475c1a2da088e639fe3de2126d2d409037f54 100644
+--- a/apps/zcode-cli/packages/core/src/tool/executor/types.ts
++++ b/apps/zcode-cli/packages/core/src/tool/executor/types.ts
+@@ -149,6 +149,7 @@ export interface ToolExecutorOptions {
+   mode?: CollaborationMode;
+   getMode?: () => CollaborationMode;
+   maxConcurrency?: number;
++  evolutionAllowTool?: (id: string, name: string, input: unknown) => Promise<string | undefined>;
+   hookRunner?: HookRunner;
+ }
+ 
+@@ -280,5 +281,6 @@ export interface ToolExecutorDeps {
+   traceContext?: TraceContext;
+   getMode: () => CollaborationMode;
+   maxConcurrency: number;
++  evolutionAllowTool?: (id: string, name: string, input: unknown) => Promise<string | undefined>;
+   hookRunner?: HookRunner;
+ }
+diff --git a/apps/zcode-cli/packages/core/src/tool/types.ts b/apps/zcode-cli/packages/core/src/tool/types.ts
+index 2dcc5241162c802dde15afd1d72ae7d712bdeda4..6c165697d66830649782124bd9e69b01d5b23238 100644
+--- a/apps/zcode-cli/packages/core/src/tool/types.ts
++++ b/apps/zcode-cli/packages/core/src/tool/types.ts
+@@ -501,6 +501,7 @@ export interface ToolBatchNotice {
+ }
+ 
+ export interface ToolExecutionResult {
++  evolutionView?: { original: string; accepted: string; bundleDigest: string };
+   toolCallId: string;
+   toolName: string;
+   success: boolean;
+diff --git a/architecture-policy.yaml b/architecture-policy.yaml
+index cda8210a518eb726b8926c4939ebf97333535df3..35ef2e99d51e1062e9d8efa15be6d6e61d0eec59 100644
+--- a/architecture-policy.yaml
++++ b/architecture-policy.yaml
+@@ -85,7 +85,7 @@ modules:
+   - id: cli-session-fork-commit
+     roots: [apps/zcode-cli/packages/core/src/runtime/session-fork-commit]
+     managed: true
+-    requires: [shared, zcode-cli]
++    requires: [shared, zcode-cli, runtime-notice-persistence]
+     publicEntrypoints:
+       - apps/zcode-cli/packages/core/src/runtime/session-fork-commit/index.ts
+       - apps/zcode-cli/packages/core/src/runtime/session-fork-commit/contract.ts
+@@ -742,7 +742,7 @@ modules:
+       - apps/zcode-cli/packages/core/src/runtime/methods/tool-result-settlement.ts
+       - apps/zcode-cli/packages/core/tests/tool-result-settlement
+     managed: true
+-    requires: [zcode-cli, session-features]
++    requires: [zcode-cli, session-features, evolution-runtime]
+     publicEntrypoints:
+       - apps/zcode-cli/packages/core/src/runtime/methods/tool-result-settlement.ts
+       - apps/zcode-cli/packages/core/src/runtime/tool-result-settlement/contract.ts
+@@ -1812,6 +1812,32 @@ modules:
+       ui: .
+     owner: conversation
+ 
++  # evolution-runtime：由 architecture:adopt 登记
++  - id: evolution-runtime
++    roots:
++      - apps/zcode-cli/packages/core/src/evolution
++    managed: true
++    requires: [ zcode-cli, runtime-notice-persistence ]
++    publicEntrypoints:
++      - apps/zcode-cli/packages/core/src/evolution/index.ts
++      - apps/zcode-cli/packages/core/src/evolution/contract.ts
++    layers:
++      app: .
++    owner: agent
++  # runtime-notice-persistence：由 architecture:adopt 登记
++  - id: runtime-notice-persistence
++    roots:
++      - apps/zcode-cli/packages/core/src/runtime/notices
++      - apps/zcode-cli/packages/core/src/runtime/methods/runtime-reminder-persistence.ts
++    managed: true
++    requires: [zcode-cli]
++    publicEntrypoints:
++      - apps/zcode-cli/packages/core/src/runtime/methods/runtime-reminder-persistence.ts
++      - apps/zcode-cli/packages/core/src/runtime/notices/contract.ts
++    layers:
++      app: .
++    owner: agent
++
+ global:
+   # 临时时间戳（2026-09-10）：unmanaged-new-file 只约束此日期之后首次入库的文件。
+   # 基于领先 staging 很多的分支开工时，merge-base 之前的"新增"文件不应被追溯。

@@ -1,0 +1,56 @@
+{
+  "agent": {
+    "name": "qwen-code",
+    "version": "0.26.5"
+  },
+  "cli_args": [
+    "--auth-type",
+    "openai",
+    "--model",
+    "qwen3.8-flash",
+    "--yolo",
+    "--output-format",
+    "stream-json",
+    "--include-partial-messages"
+  ],
+  "model_name": "openai/qwen3.8-flash",
+  "reasoning_effort": "xhigh",
+  "settings": {
+    "general": {
+      "chatRecording": true,
+      "enableAutoUpdate": false
+    },
+    "model": {
+      "enableOpenAILogging": false,
+      "name": "qwen3.8-flash",
+      "openAILoggingDir": "/logs/agent/api-logs",
+      "reasoningEffort": "xhigh"
+    },
+    "modelProviders": {
+      "openai": [
+        {
+          "baseUrl": "https://your-provider.example/v1",
+          "envKey": "OPENAI_API_KEY",
+          "generationConfig": {
+            "extra_body": {
+              "enable_thinking": true,
+              "reasoning_effort": "xhigh"
+            }
+          },
+          "id": "qwen3.8-flash"
+        }
+      ]
+    },
+    "privacy": {
+      "usageStatisticsEnabled": false
+    },
+    "security": {
+      "auth": {
+        "selectedType": "openai"
+      }
+    },
+    "telemetry": {
+      "enabled": false
+    }
+  }
+}

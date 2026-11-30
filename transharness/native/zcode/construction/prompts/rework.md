@@ -1,0 +1,15 @@
+# Native workspace contract
+
+Paths below are rooted at this session's working directory: replace `/work/` with that directory. The native `pair.json` and `pair/win.json`, `pair/lose.json` contain indexed replay `events`, the complete source `atif` (or nativeEvents/messages for native inputs), and explicit replayCoverage. Read unknown or omitted facts as unavailable, never as absent behavior. `traj show` includes the original response and reasoning for that event. `traj show lose 0 --part atif` pages the complete source; `--part coverage` shows unrecoverable hooks. The `traj` command is `python3 tools/traj.py --pair pair.json`; append `task`, `list lose`, `show lose 12`, `grep win 'regex'`, or `dump lose`. Citations use the zero-based index in `events`, including completion events, and may additionally cite native event IDs or message indices. No Mini step numbering is inferred. The parent harness is H0.
+
+`reference/contract.ts` is authoritative: output a default export of `Omit<EvolutionCandidate, 'sourceSha256'>` in `candidate.ts`; explicit JSON state, synchronous reducers, observed facts only. The public tool record is callId/name/input/view/success/returncode/protectedContent. Unknown status is null. Bash observation/context effects require explicit returncode 0 and success true; other tools require success true. Context effects additionally require protectedContent false. Do not read raw/isError or infer missing status from text. Missing evidence makes that detector unsupported; do not replace it with an unconditional reminder. No external I/O, second model loop, permission changes, or budget changes. `context_mgmt` returns a complete partition permutation preserving every byte. Alongside proposal.json write `patch.json` with exactly the same `slot=target_module` and `name=candidate_variant`. Message/deny effects must equal intervention.txt; context reordering and added tools retain their native contract. For check-only runs use `python3 tools/patchcheck.py` (maximum 5 counted checks per session); only own-loser findings are shown. There is no COMPLETE_TASK tool or special shell submit command.
+
+
+
+# Rework
+
+This is your second pass on this pair. `/work/out` holds the files of your first pass, and a reviewer has returned them: `/work/out/review.md` gives its findings and the problems you must settle. `/work/out/author-checks/` holds the reports of your first pass's checks, `/work/out/reviewer-checks/` those of the review's. Leave `review.md` and `review.json` as they are.
+
+Settle each problem the review returns. Where the records support it, rework what it concerns (the diagnosis, the defect, the kind of change, the trigger or the text), following the steps above from the first one the problem touches. Where the records show the reviewer is wrong, keep your work and say why, citing the steps. You may also conclude that the failure has no transferable flaw. Your checks start again: at most 5.
+
+Before finishing, add to `notes.md` a section that lists each returned problem and how you settled it. Nobody reviews this pass; your files in `/work/out` are final.

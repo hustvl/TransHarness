@@ -1,0 +1,6 @@
+{
+  "paper": "https://arxiv.org/abs/2611.33757",
+  "code": "https://github.com/hustvl/TransHarness",
+  "dataset": "https://huggingface.co/datasets/hustvl/TransHarness",
+  "branch": "main"
+}

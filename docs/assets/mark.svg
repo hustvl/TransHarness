@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">TransHarness</title>
+  <desc id="desc">An H with an inclined S joining its two stems.</desc>
+  <rect x="6" y="6" width="116" height="116" rx="29" fill="#332671"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 34v60M94 34v60" stroke="#F7F3FF" stroke-width="9"/>
+    <path d="M94 54C87 40 65 37 59 49C53 60 76 68 70 79C64 91 41 88 34 74" stroke="#AAEBD8" stroke-width="8"/>
+  </g>
+</svg>

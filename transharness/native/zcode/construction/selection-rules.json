@@ -1,0 +1,7 @@
+{
+  "version": "semantic-selection",
+  "stage": "replayed",
+  "other_pairs_both_fired_below_fraction": 0.9,
+  "lose_only_at_least_win_only": true,
+  "semantic_checks": ["diagnosis", "carry_over", "instruction"]
+}

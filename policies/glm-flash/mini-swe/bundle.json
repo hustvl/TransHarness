@@ -1,0 +1,84 @@
+{
+  "name": "transharness-glm-flash-mini-swe",
+  "parent": "base-harness",
+  "slots": {
+    "agent_loop": [
+      "plugins/vary-the-failed-attempt.py",
+      "plugins/killed-command-time-limit.py",
+      "plugins/close-toolchain-gap.py",
+      "plugins/repo-derived-verification-cases.py",
+      "plugins/requirements-are-the-spec.py"
+    ],
+    "observation": [
+      "plugins/green-run-not-authoritative.py",
+      "plugins/check-edit-reminder.py",
+      "plugins/unended-check-result.py"
+    ],
+    "tools": [],
+    "context_mgmt": [],
+    "completion": []
+  },
+  "plugin_sha256": {
+    "plugins/vary-the-failed-attempt.py": "c65e28bcfafcc222808ee830d6ac23883c56a9581289692387cb73a8e8974866",
+    "plugins/killed-command-time-limit.py": "42e13205a520b989489fcbb3de5befa1c4e082ee4c9af16bcd2c715113974992",
+    "plugins/close-toolchain-gap.py": "a42b4b2cd5dc449f8cdd09475c4c69c3f75490dfe524891d4a0c907d299f95ea",
+    "plugins/repo-derived-verification-cases.py": "0e8525adae72133c55e26fa18eb5d72e399194cd1ddd0756d5d2c6f720e4e8c8",
+    "plugins/requirements-are-the-spec.py": "e0f884ee04af8a8dab0f511fb274c43cf0288fdf8d45fc0fa148fb22ca5f81c4",
+    "plugins/green-run-not-authoritative.py": "4f49eea1ec7cc8f8b38039e17abe23dfb94cc50d878d7d2068e4fb22a8027e74",
+    "plugins/check-edit-reminder.py": "704171c988c23003673c2d13a9842c324b4ec6606423293ace7d0127a1116a98",
+    "plugins/unended-check-result.py": "6dcfe658ced601a46bd035d5d56751656e8860295af5a006ff2a017d817fafc8"
+  },
+  "policies": [
+    {
+      "name": "vary-the-failed-attempt",
+      "slot": "agent_loop",
+      "path": "plugins/vary-the-failed-attempt.py"
+    },
+    {
+      "name": "killed-command-time-limit",
+      "slot": "agent_loop",
+      "path": "plugins/killed-command-time-limit.py"
+    },
+    {
+      "name": "close-toolchain-gap",
+      "slot": "agent_loop",
+      "path": "plugins/close-toolchain-gap.py"
+    },
+    {
+      "name": "repo-derived-verification-cases",
+      "slot": "agent_loop",
+      "path": "plugins/repo-derived-verification-cases.py"
+    },
+    {
+      "name": "requirements-are-the-spec",
+      "slot": "agent_loop",
+      "path": "plugins/requirements-are-the-spec.py"
+    },
+    {
+      "name": "green-run-not-authoritative",
+      "slot": "observation",
+      "path": "plugins/green-run-not-authoritative.py"
+    },
+    {
+      "name": "check-edit-reminder",
+      "slot": "observation",
+      "path": "plugins/check-edit-reminder.py"
+    },
+    {
+      "name": "unended-check-result",
+      "slot": "observation",
+      "path": "plugins/unended-check-result.py"
+    }
+  ],
+  "policy_order": [
+    "plugins/vary-the-failed-attempt.py",
+    "plugins/killed-command-time-limit.py",
+    "plugins/close-toolchain-gap.py",
+    "plugins/repo-derived-verification-cases.py",
+    "plugins/requirements-are-the-spec.py",
+    "plugins/green-run-not-authoritative.py",
+    "plugins/check-edit-reminder.py",
+    "plugins/unended-check-result.py"
+  ],
+  "harness": "mini-swe"
+}

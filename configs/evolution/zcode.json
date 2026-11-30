@@ -1,0 +1,13 @@
+{
+  "checkout": "/path/to/zcode",
+  "node": "node",
+  "provider_file": "/path/to/private-provider.json",
+  "builtin_provider_file": "/path/to/zcode-builtin.json",
+  "model_selection": {
+    "providerId": "your-provider",
+    "modelId": "glm-5.3-flash",
+    "options": {
+      "reasoningLevel": "max"
+    }
+  }
+}

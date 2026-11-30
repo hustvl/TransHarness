@@ -1,0 +1,4 @@
+{
+  "runtime": "/path/to/qwencode-runtime/0.26.5",
+  "image": "transharness-worker:latest"
+}

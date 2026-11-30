@@ -1,0 +1,77 @@
+{
+  "name": "transharness-deepseek-flash-1017-mini-swe",
+  "parent": "base-harness",
+  "slots": {
+    "agent_loop": [
+      "plugins/verify-api-contract-after-edit.py"
+    ],
+    "observation": [
+      "plugins/audit-passing-self-checks.py",
+      "plugins/reconcile-existing-test-expectations.py"
+    ],
+    "tools": [],
+    "context_mgmt": [],
+    "completion": [
+      "plugins/unresolved-check-before-submit.py",
+      "plugins/post-edit-real-verification.py",
+      "plugins/audit-explicit-criteria-before-submit.py",
+      "plugins/reconcile-seen-precedent.py"
+    ]
+  },
+  "plugin_sha256": {
+    "plugins/verify-api-contract-after-edit.py": "d6ea5e3b74ff7dceed2cfa75ea556156944bf8eb9a07e465cacece8d7d83586a",
+    "plugins/audit-passing-self-checks.py": "acf6ed0623bbaeb03adae14a9cf6d14cd3387450c0dd6a13f5427fb1df42af2a",
+    "plugins/reconcile-existing-test-expectations.py": "0772f1c78b0fdc120a9836eb05acce5cbf8699ce357ad49cc8bb7f728e4e9c50",
+    "plugins/unresolved-check-before-submit.py": "e81de421b9b133395eb222e23450d45d7579e32742309c86df1692881465ba51",
+    "plugins/post-edit-real-verification.py": "bf1cae1040383f206ff5df850b50d84028b4e2eb5776a5fe92d755dbd44b8925",
+    "plugins/audit-explicit-criteria-before-submit.py": "7a32a1fd9815a9b6708a8ddafd4b8083e3cad8e839e86175f57a6fd601b7b0cb",
+    "plugins/reconcile-seen-precedent.py": "491d444ba1c440f9dad6748deb621b60eb6928279ef3019749ace7cfeec17d70"
+  },
+  "policies": [
+    {
+      "name": "verify-api-contract-after-edit",
+      "slot": "agent_loop",
+      "path": "plugins/verify-api-contract-after-edit.py"
+    },
+    {
+      "name": "audit-passing-self-checks",
+      "slot": "observation",
+      "path": "plugins/audit-passing-self-checks.py"
+    },
+    {
+      "name": "reconcile-existing-test-expectations",
+      "slot": "observation",
+      "path": "plugins/reconcile-existing-test-expectations.py"
+    },
+    {
+      "name": "unresolved-check-before-submit",
+      "slot": "completion",
+      "path": "plugins/unresolved-check-before-submit.py"
+    },
+    {
+      "name": "post-edit-real-verification",
+      "slot": "completion",
+      "path": "plugins/post-edit-real-verification.py"
+    },
+    {
+      "name": "audit-explicit-criteria-before-submit",
+      "slot": "completion",
+      "path": "plugins/audit-explicit-criteria-before-submit.py"
+    },
+    {
+      "name": "reconcile-seen-precedent",
+      "slot": "completion",
+      "path": "plugins/reconcile-seen-precedent.py"
+    }
+  ],
+  "policy_order": [
+    "plugins/verify-api-contract-after-edit.py",
+    "plugins/audit-passing-self-checks.py",
+    "plugins/reconcile-existing-test-expectations.py",
+    "plugins/unresolved-check-before-submit.py",
+    "plugins/post-edit-real-verification.py",
+    "plugins/audit-explicit-criteria-before-submit.py",
+    "plugins/reconcile-seen-precedent.py"
+  ],
+  "harness": "mini-swe"
+}

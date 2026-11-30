@@ -1,0 +1,10 @@
+{
+  "checkout": "/path/to/deepseek-harness",
+  "sdk": "/path/to/dsh-sdk",
+  "node": "node",
+  "model": "deepseek-flash",
+  "effort": "max",
+  "session_image": "python:3.12-slim",
+  "base_url": "https://api.deepseek.com",
+  "task_manifest": "data/evolution-set/tasks.json"
+}

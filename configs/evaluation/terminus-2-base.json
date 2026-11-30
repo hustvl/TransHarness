@@ -1,0 +1,23 @@
+{
+  "agents": [
+    {
+      "name": "terminus-2",
+      "model_name": "deepseek/deepseek-flash",
+      "kwargs": {
+        "max_turns": 10000,
+        "store_all_messages": true,
+        "llm_call_kwargs": {
+          "reasoning_effort": "max"
+        }
+      }
+    }
+  ],
+  "retry": {
+    "max_retries": 0
+  },
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "force_build": false
+  }
+}

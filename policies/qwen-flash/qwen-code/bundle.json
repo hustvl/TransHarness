@@ -1,0 +1,128 @@
+{
+  "name": "qwen-flash-qwen-code",
+  "parent": "H0",
+  "plugins": [
+    {
+      "name": "own-check-confirms-only-your-reading",
+      "slot": "agent_loop",
+      "intervention": "When the task's own statements imply different required behavior, a check whose expectations came from the code you already wrote cannot tell you which is right. Settle it on evidence you did not choose: the outcome the task describes, and what the rest of the system already does in that situation. Then make your check reproduce that outcome.",
+      "path": "plugins/0000-own-check-confirms-only-your-reading.mjs"
+    },
+    {
+      "name": "checks-use-the-projects-real-fixtures",
+      "slot": "observation",
+      "intervention": "A passing check only proves the inputs it was given. For each object, member, or return value this file supplies instead of reading from the project, check the real source now, or drive it from the project's own fixtures: a stand-in placed over an unknown makes the pass evidence for the guess.",
+      "path": "plugins/0001-checks-use-the-projects-real-fixtures.mjs"
+    },
+    {
+      "name": "disposable-checks-literal-requirements",
+      "slot": "agent_loop",
+      "intervention": "When the task says its tests are already handled, or asks you to change only non-test files, keep your own checks disposable: delete them before you finish, so the delivered change holds only what the task asked for. Green checks you wrote yourself are not proof. Re-read each stated requirement and confirm the code does it literally.",
+      "path": "plugins/0002-disposable-checks-literal-requirements.mjs"
+    },
+    {
+      "name": "requirement-before-preference",
+      "slot": "agent_loop",
+      "intervention": "When a request states an expected outcome, that is the requirement: implement it for every case it names. If its sentences conflict, resolve so the outcome holds rather than dropping the awkward case; leave it unmet only on evidence, not on taste. Reserve assumptions and caveats for what the request never states or cannot be determined.",
+      "path": "plugins/0003-requirement-before-preference.mjs"
+    },
+    {
+      "name": "name-new-identifiers-from-their-own-role",
+      "slot": "agent_loop",
+      "intervention": "When you name something new, derive the name from that item's own role and from the vocabulary and patterns you can already read in the code. A name you just coined for a different item is not evidence here; don't build a family by repeating it. Use verbatim any name the task states literally.",
+      "path": "plugins/0004-name-new-identifiers-from-their-own-role.mjs"
+    },
+    {
+      "name": "make-regeneration-reversible-before-running-it",
+      "slot": "tools",
+      "intervention": "Before a command that regenerates files in place (a build, codegen, migrate, formatter --write), see what it overwrites and make that state restorable: a VCS checkpoint, a copy of those paths outside the tree, or a scratch copy. Its result will not list what changed. When the command is needed, take that restore point first and run it.",
+      "path": "plugins/0005-make-regeneration-reversible-before-running-it.mjs"
+    },
+    {
+      "name": "explicit-requirement-over-stale-check",
+      "slot": "agent_loop",
+      "intervention": "When an explicit requirement conflicts with what the repository's existing tests or type-checks assume, the requirement is the contract and the check is stale: implement it as written. Never keep dead parameters or compatibility shims to hold an out-of-date check green. Verify against the requirement, and report the conflict rather than absorbing it into the code.",
+      "path": "plugins/0006-explicit-requirement-over-stale-check.mjs"
+    },
+    {
+      "name": "self-stubbed-check-confirmation",
+      "slot": "observation",
+      "intervention": "A check you wrote can supply the very data your new code reads, so its passing shows only that the wiring is exercised, not that a real path provides that data. Find the code that produces it and whether it runs before your read; if you cannot, say so as an assumption.",
+      "path": "plugins/0007-self-stubbed-check-confirmation.mjs"
+    }
+  ],
+  "slots": {
+    "agent_loop": [
+      "plugins/0000-own-check-confirms-only-your-reading.mjs",
+      "plugins/0002-disposable-checks-literal-requirements.mjs",
+      "plugins/0003-requirement-before-preference.mjs",
+      "plugins/0004-name-new-identifiers-from-their-own-role.mjs",
+      "plugins/0006-explicit-requirement-over-stale-check.mjs"
+    ],
+    "observation": [
+      "plugins/0001-checks-use-the-projects-real-fixtures.mjs",
+      "plugins/0007-self-stubbed-check-confirmation.mjs"
+    ],
+    "tools": [
+      "plugins/0005-make-regeneration-reversible-before-running-it.mjs"
+    ],
+    "completion": []
+  },
+  "sources": [
+    {
+      "pair": "p0001",
+      "sha256": "0244d31e4385087312270d1d355027af7da57e75cc1cd76561f7f927902f4acf"
+    },
+    {
+      "pair": "p0003",
+      "sha256": "333d88a9991996f39ec93128c8ebb758080c7faf2e7d3d589331b37f311481b3"
+    },
+    {
+      "pair": "p0005",
+      "sha256": "116554208317d07e1e1bd125f72c1e18bf26e7708e253a5ee858c6aa0c0d4a3d"
+    },
+    {
+      "pair": "p0009",
+      "sha256": "9ce9655a1b9a87d42e717ea458abf9559f1bd01d05b0a13c105e97bd4030a4a6"
+    },
+    {
+      "pair": "p0011",
+      "sha256": "1fd403142f18e1f0eaaad2b19c2b979c0ec04f05eeeeebab09a3b362a8b53f38"
+    },
+    {
+      "pair": "p0013",
+      "sha256": "30e3e9988e1c735ee858c89c93f36a7fc103fb71c4e85699942d5c36deb94757"
+    },
+    {
+      "pair": "p0019",
+      "sha256": "680db322afafc8816a77816a41ccf5aae4efedbd4c57ee229b6b5ae612cac7aa"
+    },
+    {
+      "pair": "p0023",
+      "sha256": "d23961d53b37c51e2fdf7f1847dd138b3a005961a5f8fb0987f24f59479b3774"
+    }
+  ],
+  "selection": null,
+  "runtime_manifest_sha256": "fbf55e8d0234a51a464d6f5634de0a253256e8e2b4cb22abb115b7d34cc993f5",
+  "files_sha256": {
+    "code/api.mjs": "62169ea6bde0c7162d7258ed2f4b5b5e232e1092300b04ffb2fdf9fdf07caa79",
+    "code/events.mjs": "2e66e3f6640f83413bddd997861ae57276b994a9db961245d56cf0153a1c8e7b",
+    "code/gate.mjs": "cfc39b742a6b4e3a951043c0269f1d6f277c989b833f6c6daa8e228d824aedb2",
+    "code/hook.mjs": "14130a601fe88bce71945d2a7aef720425e87d8705df3e1a1bdf943a03bf7f4b",
+    "code/host.mjs": "dcd82de41dc63111d5ea4c124a07786c419da75e60ebef44ba4e1ebded67b902",
+    "code/identity.mjs": "c6d5a3d1347a88753428e7404e21a11f1199cf99b202027a59a6f53bd2b5f74c",
+    "code/parser-integrity.json": "286d711a5e801bfcf89102f47c1de649e799abfbf46b2b26cb6ab1d4bebd95d1",
+    "code/replay.mjs": "56c87775da1d218db9b8391afc1a9a0b35ac69f3599d0c4d1369ebb97ec32a23",
+    "code/vendor/acorn.LICENSE": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7",
+    "code/vendor/acorn.mjs": "b4c8c70200e72bae33cf1085e0ecb1e792c1b6924ed50cab817caf14f51bb249",
+    "plugins/0000-own-check-confirms-only-your-reading.mjs": "0244d31e4385087312270d1d355027af7da57e75cc1cd76561f7f927902f4acf",
+    "plugins/0001-checks-use-the-projects-real-fixtures.mjs": "333d88a9991996f39ec93128c8ebb758080c7faf2e7d3d589331b37f311481b3",
+    "plugins/0002-disposable-checks-literal-requirements.mjs": "116554208317d07e1e1bd125f72c1e18bf26e7708e253a5ee858c6aa0c0d4a3d",
+    "plugins/0003-requirement-before-preference.mjs": "9ce9655a1b9a87d42e717ea458abf9559f1bd01d05b0a13c105e97bd4030a4a6",
+    "plugins/0004-name-new-identifiers-from-their-own-role.mjs": "1fd403142f18e1f0eaaad2b19c2b979c0ec04f05eeeeebab09a3b362a8b53f38",
+    "plugins/0005-make-regeneration-reversible-before-running-it.mjs": "30e3e9988e1c735ee858c89c93f36a7fc103fb71c4e85699942d5c36deb94757",
+    "plugins/0006-explicit-requirement-over-stale-check.mjs": "680db322afafc8816a77816a41ccf5aae4efedbd4c57ee229b6b5ae612cac7aa",
+    "plugins/0007-self-stubbed-check-confirmation.mjs": "d23961d53b37c51e2fdf7f1847dd138b3a005961a5f8fb0987f24f59479b3774"
+  },
+  "harness": "qwen-code"
+}

@@ -1,0 +1,31 @@
+{
+  "agents": [
+    {
+      "import_path": "transharness.native.zcode.agent:TransHarnessZCodeAgent",
+      "model_name": "glm-5.3-flash",
+      "kwargs": {
+        "base_url": "https://api.z.ai/api/paas/v4",
+        "reasoning_effort": "max",
+        "tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Bash"
+        ]
+      }
+    }
+  ],
+  "native": {
+    "checkout": "/path/to/zcode",
+    "node": "node",
+    "builtin_provider_file": "/path/to/zcode-builtin.json"
+  },
+  "retry": {
+    "max_retries": 0
+  },
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "force_build": false
+  }
+}

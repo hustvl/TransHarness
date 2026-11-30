@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="506pt" height="220pt" viewBox="0 0 506 220">
+<style>text{font-family:Times New Roman;dominant-baseline:auto} .mono{font-family:Consolas, Menlo, monospace}</style>
+<rect x="0" y="0" width="506" height="220" rx="0" fill="#FFFFFF"/>
+<text font-family="Times New Roman" x="4.00" y="11.00" font-size="10.5" font-weight="700" fill="#171717" text-anchor="start">(a) Task types (%)</text>
+<rect x="203.00" y="4.00" width="6.00" height="6.00" rx="0.00" fill="#527D9C" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="213.00" y="10.00" font-size="8.5" font-weight="400" fill="#171717" text-anchor="start">Repair</text>
+<rect x="264.00" y="4.00" width="6.00" height="6.00" rx="0.00" fill="#ABC6D7" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="274.00" y="10.00" font-size="8.5" font-weight="400" fill="#171717" text-anchor="start">Extend</text>
+<rect x="327.00" y="4.00" width="6.00" height="6.00" rx="0.00" fill="#639A88" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="337.00" y="10.00" font-size="8.5" font-weight="400" fill="#171717" text-anchor="start">Build</text>
+<rect x="382.00" y="4.00" width="6.00" height="6.00" rx="0.00" fill="#D3AF7B" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="392.00" y="10.00" font-size="8.5" font-weight="400" fill="#171717" text-anchor="start">Data</text>
+<rect x="436.00" y="4.00" width="6.00" height="6.00" rx="0.00" fill="#AA98B5" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="446.00" y="10.00" font-size="8.5" font-weight="400" fill="#171717" text-anchor="start">Operate</text>
+<text font-family="Times New Roman" x="4.00" y="25.00" font-size="9.2" font-weight="400" fill="#171717" text-anchor="start">Independent evolution set (TransHarness)</text>
+<rect x="4.00" y="31.00" width="81.40" height="13.00" rx="0.00" fill="#527D9C" stroke="none" opacity="1.000"/>
+<rect x="85.40" y="31.00" width="66.60" height="13.00" rx="0.00" fill="#ABC6D7" stroke="none" opacity="1.000"/>
+<line x1="4.00" y1="44.00" x2="4.00" y2="47.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="4.00" y="56.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="start">0</text>
+<line x1="78.00" y1="44.00" x2="78.00" y2="47.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="78.00" y="56.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="middle">50</text>
+<line x1="152.00" y1="44.00" x2="152.00" y2="47.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="152.00" y="56.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="end">100</text>
+<text font-family="Times New Roman" x="177.00" y="25.00" font-size="9.2" font-weight="400" fill="#171717" text-anchor="start">DeepSWE v1.1</text>
+<rect x="177.00" y="31.00" width="11.79" height="13.00" rx="0.00" fill="#527D9C" stroke="none" opacity="1.000"/>
+<rect x="188.79" y="31.00" width="136.21" height="13.00" rx="0.00" fill="#ABC6D7" stroke="none" opacity="1.000"/>
+<line x1="177.00" y1="44.00" x2="177.00" y2="47.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="177.00" y="56.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="start">0</text>
+<line x1="251.00" y1="44.00" x2="251.00" y2="47.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="251.00" y="56.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="middle">50</text>
+<line x1="325.00" y1="44.00" x2="325.00" y2="47.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="325.00" y="56.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="end">100</text>
+<text font-family="Times New Roman" x="350.00" y="25.00" font-size="9.2" font-weight="400" fill="#171717" text-anchor="start">Terminal-Bench 2.1</text>
+<rect x="350.00" y="31.00" width="8.31" height="13.00" rx="0.00" fill="#527D9C" stroke="none" opacity="1.000"/>
+<rect x="358.31" y="31.00" width="3.33" height="13.00" rx="0.00" fill="#ABC6D7" stroke="none" opacity="1.000"/>
+<rect x="361.64" y="31.00" width="49.89" height="13.00" rx="0.00" fill="#639A88" stroke="none" opacity="1.000"/>
+<rect x="411.53" y="31.00" width="51.55" height="13.00" rx="0.00" fill="#D3AF7B" stroke="none" opacity="1.000"/>
+<rect x="463.08" y="31.00" width="34.92" height="13.00" rx="0.00" fill="#AA98B5" stroke="none" opacity="1.000"/>
+<line x1="350.00" y1="44.00" x2="350.00" y2="47.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="350.00" y="56.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="start">0</text>
+<line x1="424.00" y1="44.00" x2="424.00" y2="47.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="424.00" y="56.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="middle">50</text>
+<line x1="498.00" y1="44.00" x2="498.00" y2="47.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="498.00" y="56.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="end">100</text>
+<text font-family="Times New Roman" x="4.00" y="76.00" font-size="10.5" font-weight="700" fill="#171717" text-anchor="start">(b) Application domains (%)</text>
+<rect x="208.00" y="69.00" width="6.00" height="6.00" rx="0.00" fill="#527D9C" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="217.00" y="75.00" font-size="8.1" font-weight="400" fill="#171717" text-anchor="start">Product</text>
+<rect x="249.20" y="69.00" width="6.00" height="6.00" rx="0.00" fill="#639A88" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="258.20" y="75.00" font-size="8.1" font-weight="400" fill="#171717" text-anchor="start">Development</text>
+<rect x="308.83" y="69.00" width="6.00" height="6.00" rx="0.00" fill="#D3AF7B" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="317.83" y="75.00" font-size="8.1" font-weight="400" fill="#171717" text-anchor="start">Systems</text>
+<rect x="351.84" y="69.00" width="6.00" height="6.00" rx="0.00" fill="#AA98B5" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="360.84" y="75.00" font-size="8.1" font-weight="400" fill="#171717" text-anchor="start">Content</text>
+<rect x="393.49" y="69.00" width="6.00" height="6.00" rx="0.00" fill="#ABC6D7" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="402.49" y="75.00" font-size="8.1" font-weight="400" fill="#171717" text-anchor="start">Scientific/ML</text>
+<rect x="454.93" y="69.00" width="6.00" height="6.00" rx="0.00" fill="#C18A7D" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="463.93" y="75.00" font-size="8.1" font-weight="400" fill="#171717" text-anchor="start">Security</text>
+<text font-family="Times New Roman" x="4.00" y="90.00" font-size="9.2" font-weight="400" fill="#171717" text-anchor="start">Independent evolution set (TransHarness)</text>
+<rect x="4.00" y="96.00" width="87.32" height="13.00" rx="0.00" fill="#527D9C" stroke="none" opacity="1.000"/>
+<rect x="91.32" y="96.00" width="16.28" height="13.00" rx="0.00" fill="#639A88" stroke="none" opacity="1.000"/>
+<rect x="107.60" y="96.00" width="22.20" height="13.00" rx="0.00" fill="#D3AF7B" stroke="none" opacity="1.000"/>
+<rect x="129.80" y="96.00" width="4.44" height="13.00" rx="0.00" fill="#AA98B5" stroke="none" opacity="1.000"/>
+<rect x="134.24" y="96.00" width="1.48" height="13.00" rx="0.00" fill="#ABC6D7" stroke="none" opacity="1.000"/>
+<rect x="135.72" y="96.00" width="16.28" height="13.00" rx="0.00" fill="#C18A7D" stroke="none" opacity="1.000"/>
+<line x1="4.00" y1="109.00" x2="4.00" y2="112.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="4.00" y="121.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="start">0</text>
+<line x1="78.00" y1="109.00" x2="78.00" y2="112.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="78.00" y="121.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="middle">50</text>
+<line x1="152.00" y1="109.00" x2="152.00" y2="112.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="152.00" y="121.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="end">100</text>
+<text font-family="Times New Roman" x="177.00" y="90.00" font-size="9.2" font-weight="400" fill="#171717" text-anchor="start">DeepSWE v1.1</text>
+<rect x="177.00" y="96.00" width="3.93" height="13.00" rx="0.00" fill="#527D9C" stroke="none" opacity="1.000"/>
+<rect x="180.93" y="96.00" width="99.54" height="13.00" rx="0.00" fill="#639A88" stroke="none" opacity="1.000"/>
+<rect x="280.47" y="96.00" width="15.72" height="13.00" rx="0.00" fill="#D3AF7B" stroke="none" opacity="1.000"/>
+<rect x="296.19" y="96.00" width="19.65" height="13.00" rx="0.00" fill="#AA98B5" stroke="none" opacity="1.000"/>
+<rect x="315.83" y="96.00" width="6.55" height="13.00" rx="0.00" fill="#ABC6D7" stroke="none" opacity="1.000"/>
+<rect x="322.38" y="96.00" width="2.62" height="13.00" rx="0.00" fill="#C18A7D" stroke="none" opacity="1.000"/>
+<line x1="177.00" y1="109.00" x2="177.00" y2="112.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="177.00" y="121.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="start">0</text>
+<line x1="251.00" y1="109.00" x2="251.00" y2="112.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="251.00" y="121.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="middle">50</text>
+<line x1="325.00" y1="109.00" x2="325.00" y2="112.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="325.00" y="121.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="end">100</text>
+<text font-family="Times New Roman" x="350.00" y="90.00" font-size="9.2" font-weight="400" fill="#171717" text-anchor="start">Terminal-Bench 2.1</text>
+<rect x="350.00" y="96.00" width="1.66" height="13.00" rx="0.00" fill="#527D9C" stroke="none" opacity="1.000"/>
+<rect x="351.66" y="96.00" width="33.26" height="13.00" rx="0.00" fill="#639A88" stroke="none" opacity="1.000"/>
+<rect x="384.92" y="96.00" width="18.29" height="13.00" rx="0.00" fill="#D3AF7B" stroke="none" opacity="1.000"/>
+<rect x="403.21" y="96.00" width="28.27" height="13.00" rx="0.00" fill="#AA98B5" stroke="none" opacity="1.000"/>
+<rect x="431.48" y="96.00" width="51.55" height="13.00" rx="0.00" fill="#ABC6D7" stroke="none" opacity="1.000"/>
+<rect x="483.03" y="96.00" width="14.97" height="13.00" rx="0.00" fill="#C18A7D" stroke="none" opacity="1.000"/>
+<line x1="350.00" y1="109.00" x2="350.00" y2="112.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="350.00" y="121.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="start">0</text>
+<line x1="424.00" y1="109.00" x2="424.00" y2="112.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="424.00" y="121.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="middle">50</text>
+<line x1="498.00" y1="109.00" x2="498.00" y2="112.00" stroke="#171717" stroke-width="0.50" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="498.00" y="121.00" font-size="8.3" font-weight="400" fill="#171717" text-anchor="end">100</text>
+<text font-family="Times New Roman" x="4.00" y="132.00" font-size="10.5" font-weight="700" fill="#171717" text-anchor="start">(c) Evolution-to-test distribution gap</text>
+<rect x="277.00" y="125.30" width="6.70" height="6.70" rx="0.00" fill="#C5D1DB" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="288.00" y="132.00" font-size="9.2" font-weight="400" fill="#171717" text-anchor="start">Within-benchmark evolution set</text>
+<rect x="277.00" y="138.30" width="6.70" height="6.70" rx="0.00" fill="#438D7D" stroke="none" opacity="1.000"/>
+<text font-family="Times New Roman" x="288.00" y="145.00" font-size="9.2" font-weight="400" fill="#171717" text-anchor="start">Independent evolution set</text>
+<text font-family="Times New Roman" x="152.00" y="158.00" font-size="9.5" font-weight="700" fill="#171717" text-anchor="middle">DeepSWE v1.1</text>
+<line x1="65.00" y1="162.00" x2="65.00" y2="199.00" stroke="#E8EDF1" stroke-width="0.55" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="65.00" y="208.00" font-size="8.4" font-weight="400" fill="#171717" text-anchor="middle">0</text>
+<line x1="152.00" y1="162.00" x2="152.00" y2="199.00" stroke="#E8EDF1" stroke-width="0.55" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="152.00" y="208.00" font-size="8.4" font-weight="400" fill="#171717" text-anchor="middle">0.5</text>
+<line x1="239.00" y1="162.00" x2="239.00" y2="199.00" stroke="#E8EDF1" stroke-width="0.55" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="239.00" y="208.00" font-size="8.4" font-weight="400" fill="#171717" text-anchor="middle">1</text>
+<line x1="65.00" y1="199.00" x2="239.00" y2="199.00" stroke="#171717" stroke-width="0.60" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="96.402587890625" y="218" font-size="8.7" font-style="normal" fill="#171717">Distribution discrepancy, </text>
+<text font-family="Times New Roman" x="186.52490234375" y="218" font-size="8.7" font-style="italic" fill="#171717">D</text>
+<text font-family="Times New Roman" x="192.807763671875" y="219.8" font-size="6.2" font-style="normal" fill="#171717">TV</text>
+<text font-family="Times New Roman" x="201.072412109375" y="218" font-size="8.7" font-style="normal" fill="#171717"> ↑</text>
+<text font-family="Times New Roman" x="4.00" y="174.00" font-size="9" font-weight="400" fill="#171717" text-anchor="start">Task type</text>
+<rect x="65.00" y="163.80" width="7.18" height="6.40" rx="0.00" fill="#C5D1DB" stroke="none" opacity="1.000"/>
+<line x1="65.18" y1="167.00" x2="85.51" y2="167.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="65.18" y1="165.00" x2="65.18" y2="169.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="85.51" y1="165.00" x2="85.51" y2="169.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<rect x="65.00" y="171.80" width="81.85" height="6.40" rx="0.00" fill="#438D7D" stroke="none" opacity="1.000"/>
+<line x1="137.81" y1="175.00" x2="156.12" y2="175.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="137.81" y1="173.00" x2="137.81" y2="177.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="156.12" y1="173.00" x2="156.12" y2="177.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="4.00" y="194.00" font-size="9" font-weight="400" fill="#171717" text-anchor="start">Domain</text>
+<rect x="65.00" y="183.80" width="22.33" height="6.40" rx="0.00" fill="#C5D1DB" stroke="none" opacity="1.000"/>
+<line x1="74.71" y1="187.00" x2="103.40" y2="187.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="74.71" y1="185.00" x2="74.71" y2="189.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="103.40" y1="185.00" x2="103.40" y2="189.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<rect x="65.00" y="191.80" width="122.51" height="6.40" rx="0.00" fill="#438D7D" stroke="none" opacity="1.000"/>
+<line x1="176.27" y1="195.00" x2="199.16" y2="195.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="176.27" y1="193.00" x2="176.27" y2="197.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="199.16" y1="193.00" x2="199.16" y2="197.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="411.00" y="158.00" font-size="9.5" font-weight="700" fill="#171717" text-anchor="middle">Terminal-Bench 2.1</text>
+<line x1="324.00" y1="162.00" x2="324.00" y2="199.00" stroke="#E8EDF1" stroke-width="0.55" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="324.00" y="208.00" font-size="8.4" font-weight="400" fill="#171717" text-anchor="middle">0</text>
+<line x1="411.00" y1="162.00" x2="411.00" y2="199.00" stroke="#E8EDF1" stroke-width="0.55" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="411.00" y="208.00" font-size="8.4" font-weight="400" fill="#171717" text-anchor="middle">0.5</text>
+<line x1="498.00" y1="162.00" x2="498.00" y2="199.00" stroke="#E8EDF1" stroke-width="0.55" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="498.00" y="208.00" font-size="8.4" font-weight="400" fill="#171717" text-anchor="middle">1</text>
+<line x1="324.00" y1="199.00" x2="498.00" y2="199.00" stroke="#171717" stroke-width="0.60" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="355.402587890625" y="218" font-size="8.7" font-style="normal" fill="#171717">Distribution discrepancy, </text>
+<text font-family="Times New Roman" x="445.52490234375" y="218" font-size="8.7" font-style="italic" fill="#171717">D</text>
+<text font-family="Times New Roman" x="451.807763671875" y="219.8" font-size="6.2" font-style="normal" fill="#171717">TV</text>
+<text font-family="Times New Roman" x="460.072412109375" y="218" font-size="8.7" font-style="normal" fill="#171717"> ↑</text>
+<text font-family="Times New Roman" x="263.00" y="174.00" font-size="9" font-weight="400" fill="#171717" text-anchor="start">Task type</text>
+<rect x="324.00" y="163.80" width="27.84" height="6.40" rx="0.00" fill="#C5D1DB" stroke="none" opacity="1.000"/>
+<line x1="334.91" y1="167.00" x2="372.37" y2="167.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="334.91" y1="165.00" x2="334.91" y2="169.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="372.37" y1="165.00" x2="372.37" y2="169.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<rect x="324.00" y="171.80" width="160.38" height="6.40" rx="0.00" fill="#438D7D" stroke="none" opacity="1.000"/>
+<line x1="474.80" y1="175.00" x2="498.00" y2="175.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="474.80" y1="173.00" x2="474.80" y2="177.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="498.00" y1="173.00" x2="498.00" y2="177.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<text font-family="Times New Roman" x="263.00" y="194.00" font-size="9" font-weight="400" fill="#171717" text-anchor="start">Domain</text>
+<rect x="324.00" y="183.80" width="31.94" height="6.40" rx="0.00" fill="#C5D1DB" stroke="none" opacity="1.000"/>
+<line x1="339.53" y1="187.00" x2="375.12" y2="187.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="339.53" y1="185.00" x2="339.53" y2="189.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="375.12" y1="185.00" x2="375.12" y2="189.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<rect x="324.00" y="191.80" width="111.18" height="6.40" rx="0.00" fill="#438D7D" stroke="none" opacity="1.000"/>
+<line x1="423.76" y1="195.00" x2="448.70" y2="195.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="423.76" y1="193.00" x2="423.76" y2="197.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+<line x1="448.70" y1="193.00" x2="448.70" y2="197.00" stroke="#171717" stroke-width="0.65" stroke-linecap="round" opacity="1.000"/>
+</svg>

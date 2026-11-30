@@ -1,0 +1,51 @@
+{
+  "name": "transharness-deepseek-harness",
+  "parent": "base-harness",
+  "modules": {
+    "agent_loop": [
+      "reuse-existing-progress-signal",
+      "spec-authority"
+    ],
+    "observation": [
+      "test-failure-recheck",
+      "align-new-code-with-analogue",
+      "rewrite-new-interface-shape",
+      "contract-shape-check",
+      "new-public-surface-reconciliation"
+    ],
+    "tools": [],
+    "context_mgmt": [],
+    "completion": [
+      "requirements-audit"
+    ]
+  },
+  "files": {
+    "runtime/transharness-module-align-new-code-with-analogue.ts": "94943bc59e73f9a3fbee72d3141f81354f414d4b666ef70804f3b9c75a066702",
+    "runtime/transharness-module-contract-shape-check.ts": "69d4dc69808fc5b9a95e0aebcf9259e32683a9af8f45502c44ada13e28ec9f9f",
+    "runtime/transharness-module-new-public-surface-reconciliation.ts": "43f8efa601ac42ec5c17efcfd0f91562561f03ece5cc0562d20a960336b26736",
+    "runtime/transharness-module-requirements-audit.ts": "55ef7689143b523bfb3d5063dc88e1db84389320fb46d4b36d9a21288f049907",
+    "runtime/transharness-module-reuse-existing-progress-signal.ts": "42d978f43ca87b2240d0dfd96fc0c53f8ed76382bed2afc2cd4c6c4c86117a9a",
+    "runtime/transharness-module-rewrite-new-interface-shape.ts": "70690f00f1fb9129a1fb2e879bf1eaeba845ddcdf799697b4858da218ed7d0af",
+    "runtime/transharness-module-spec-authority.ts": "c0a43797223468ff1244201223e7f26668cb95b2e35a5c77c76afeda034e7a21",
+    "runtime/transharness-module-test-failure-recheck.ts": "3bc9efa877b11cf47daae9015ec4aca5b9985ccfed114ca70246d6f007769fed",
+    "runtime/transharness-policy-align-new-code-with-analogue.ts": "a293abd55bd1e1570e41b4977d3501373d2fa227acb75325c4a8143c62c6e3ea",
+    "runtime/transharness-policy-contract-shape-check.ts": "0f4a3cd7dda6ff7200cf4c17464ac7824243f9fb5ecaf9e16ded3661fea806ae",
+    "runtime/transharness-policy-new-public-surface-reconciliation.ts": "9ec3f8384223dbcd90de1cfcc77d7c5ca07ab42892b220879d560918762d3ca1",
+    "runtime/transharness-policy-requirements-audit.ts": "52158df12dd267f6caf996a0cc2e7192276a93c51ff9cf80fc14adbadfb307c4",
+    "runtime/transharness-policy-reuse-existing-progress-signal.ts": "bc12149754bd3c4ac47eb33aee73e5754eae2e61e9ac12c53a6ab86d9e13b11e",
+    "runtime/transharness-policy-rewrite-new-interface-shape.ts": "5a3141542ce8206eaeb85c68435013a98cc9835914bf38cf83dba21856cbcb3c",
+    "runtime/transharness-policy-spec-authority.ts": "5f77054ec931fc2ae1f617e6e3627abc9ac3dc14d983aba27433fcf1045cbb5d",
+    "runtime/transharness-policy-test-failure-recheck.ts": "7fd388e47adafeadeb83924f15fc0ed56029ffd5ca59976d3d073cc2299ee1a3",
+    "modules/agent_loop/reuse-existing-progress-signal.ts": "bc12149754bd3c4ac47eb33aee73e5754eae2e61e9ac12c53a6ab86d9e13b11e",
+    "modules/agent_loop/spec-authority.ts": "5f77054ec931fc2ae1f617e6e3627abc9ac3dc14d983aba27433fcf1045cbb5d",
+    "modules/completion/requirements-audit.ts": "52158df12dd267f6caf996a0cc2e7192276a93c51ff9cf80fc14adbadfb307c4",
+    "modules/observation/align-new-code-with-analogue.ts": "a293abd55bd1e1570e41b4977d3501373d2fa227acb75325c4a8143c62c6e3ea",
+    "modules/observation/contract-shape-check.ts": "0f4a3cd7dda6ff7200cf4c17464ac7824243f9fb5ecaf9e16ded3661fea806ae",
+    "modules/observation/new-public-surface-reconciliation.ts": "9ec3f8384223dbcd90de1cfcc77d7c5ca07ab42892b220879d560918762d3ca1",
+    "modules/observation/rewrite-new-interface-shape.ts": "5a3141542ce8206eaeb85c68435013a98cc9835914bf38cf83dba21856cbcb3c",
+    "modules/observation/test-failure-recheck.ts": "7fd388e47adafeadeb83924f15fc0ed56029ffd5ca59976d3d073cc2299ee1a3",
+    "runtime/runtime.patch.yml": "ca5173918baa788210237fff0ef06751e7c791b4614969473f449aa35a169b06"
+  },
+  "runtime_patch": "runtime/runtime.patch.yml",
+  "harness": "deepseek-harness"
+}

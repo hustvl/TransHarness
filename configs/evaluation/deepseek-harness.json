@@ -1,0 +1,25 @@
+{
+  "agents": [
+    {
+      "import_path": "transharness.native.deepseek.agent:TransHarnessDeepSeekAgent",
+      "model_name": "deepseek-flash",
+      "kwargs": {
+        "reasoning_effort": "max",
+        "base_url": "https://api.deepseek.com"
+      }
+    }
+  ],
+  "native": {
+    "checkout": "/path/to/deepseek-harness",
+    "sdk": "/path/to/dsh-sdk",
+    "node": "node"
+  },
+  "retry": {
+    "max_retries": 0
+  },
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "force_build": false
+  }
+}

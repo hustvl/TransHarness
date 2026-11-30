@@ -1,0 +1,32 @@
+{
+  "n_attempts": 3,
+  "n_concurrent_trials": 1,
+  "retry": {
+    "max_retries": 0
+  },
+  "agents": [
+    {
+      "import_path": "transharness.evaluation.mini_agent:TransHarnessMiniAgent",
+      "model_name": "deepseek/deepseek-flash",
+      "kwargs": {
+        "version": "2.4.6",
+        "litellm_version": "1.105.1",
+        "model_class": "litellm",
+        "model_kwargs": {
+          "api_base": "https://api.deepseek.com",
+          "extra_body": {
+            "thinking": {
+              "type": "enabled"
+            },
+            "reasoning_effort": "max"
+          }
+        }
+      }
+    }
+  ],
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "force_build": false
+  }
+}

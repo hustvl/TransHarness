@@ -1,0 +1,79 @@
+{
+  "name": "transharness-deepseek-flash-1017-terminus-2",
+  "parent": "base-harness",
+  "slots": {
+    "completion": [
+      "plugins/completion-edge-evidence-check.py",
+      "plugins/rejection-scope-audit.py",
+      "plugins/final-record-layout-check.py",
+      "plugins/confirmed-verification-before-completion.py",
+      "plugins/checker-path-compatibility.py",
+      "plugins/pre-submit-transform-verification.py",
+      "plugins/exact-identity-validation-final-audit.py",
+      "plugins/pre-submit-verification-audit.py"
+    ]
+  },
+  "plugin_sha256": {
+    "plugins/completion-edge-evidence-check.py": "e8945c43237b4215ae53774c9d2841d64af9610668d005cff29ce70bb9c9f035",
+    "plugins/rejection-scope-audit.py": "330b8a66c5d7b113f25d548e1e1c97d698b32d431c3d36086aed0ca5d157b673",
+    "plugins/final-record-layout-check.py": "62cb5a1b0b5fb80e80d518c8e1c17bf00f01b2a6d7fef56e74cc239be4bf44de",
+    "plugins/confirmed-verification-before-completion.py": "591895b72e3035b6e4695c2dc740a26598e01c37cccb77c18b1ffcbd7f02c1e7",
+    "plugins/checker-path-compatibility.py": "c37456877e2bd0d0ba2add69ec39b9d3520b45f73ad82956268a804a93082af4",
+    "plugins/pre-submit-transform-verification.py": "bd9bc5dc9a2ea54441e1e14c1df9637e25ecc0ffc92d80ff69ae22c1ed45d028",
+    "plugins/exact-identity-validation-final-audit.py": "2b8b44b4d62c01cca25005bc90c76f90ef47e0d347c053682d35f4adcd19dffb",
+    "plugins/pre-submit-verification-audit.py": "b7ee3baf672fb0906ef64661adab79cc1c1901d93b566b8cddc394adb22bddec"
+  },
+  "policies": [
+    {
+      "name": "completion-edge-evidence-check",
+      "slot": "completion",
+      "path": "plugins/completion-edge-evidence-check.py"
+    },
+    {
+      "name": "rejection-scope-audit",
+      "slot": "completion",
+      "path": "plugins/rejection-scope-audit.py"
+    },
+    {
+      "name": "final-record-layout-check",
+      "slot": "completion",
+      "path": "plugins/final-record-layout-check.py"
+    },
+    {
+      "name": "confirmed-verification-before-completion",
+      "slot": "completion",
+      "path": "plugins/confirmed-verification-before-completion.py"
+    },
+    {
+      "name": "checker-path-compatibility",
+      "slot": "completion",
+      "path": "plugins/checker-path-compatibility.py"
+    },
+    {
+      "name": "pre-submit-transform-verification",
+      "slot": "completion",
+      "path": "plugins/pre-submit-transform-verification.py"
+    },
+    {
+      "name": "exact-identity-validation-final-audit",
+      "slot": "completion",
+      "path": "plugins/exact-identity-validation-final-audit.py"
+    },
+    {
+      "name": "pre-submit-verification-audit",
+      "slot": "completion",
+      "path": "plugins/pre-submit-verification-audit.py"
+    }
+  ],
+  "policy_order": [
+    "plugins/completion-edge-evidence-check.py",
+    "plugins/rejection-scope-audit.py",
+    "plugins/final-record-layout-check.py",
+    "plugins/confirmed-verification-before-completion.py",
+    "plugins/checker-path-compatibility.py",
+    "plugins/pre-submit-transform-verification.py",
+    "plugins/exact-identity-validation-final-audit.py",
+    "plugins/pre-submit-verification-audit.py"
+  ],
+  "harness": "terminus-2"
+}

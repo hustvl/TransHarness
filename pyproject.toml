@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transharness"
+version = "0.1.0"
+description = "Transferable harness evolution from paired source executions"
+requires-python = ">=3.11"
+dependencies = []
+license = "MIT AND Apache-2.0"
+license-files = [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "transharness/native/deepseek/sdk/LICENSE",
+    "transharness/native/qwen_code/UPSTREAM-LICENSE",
+    "transharness/native/zcode/UPSTREAM-LICENSE",
+    "policies/qwen-flash/qwen-code/code/vendor/acorn.LICENSE",
+]
+
+[project.scripts]
+transharness-collect = "transharness.collect:main"
+transharness-evolve = "transharness.evolve:main"
+transharness-evaluate = "transharness.evaluate:main"
+
+[project.optional-dependencies]
+evolution = ["mini-swe-agent==2.4.6", "litellm==1.105.1", "python-dotenv", "jsonschema"]
+test = ["pytest>=8"]
+native = ["pydantic>=2.10,<3"]
+
+[tool.setuptools.packages.find]
+include = ["transharness*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"transharness.evolution" = ["*.json", "prompts/*.md", "reference/*.md", "reference/slots/*.md", "reference/profiles/*.md"]
+"transharness.native.qwen_code" = ["*.json", "UPSTREAM-LICENSE"]
+"transharness.native.qwen_code.runtime" = ["*.mjs", "*.json"]
+"transharness.native.qwen_code.construction" = ["*.mjs", "*.json", "prompts/*.md", "reference/*.md", "reference/*.mjs", "reference/*.json", "reference/slots/*.md"]
+"transharness.native.zcode" = ["*.mjs", "*.json", "*.patch", "UPSTREAM-LICENSE"]
+"transharness.native.zcode.construction" = ["*.mjs", "*.json", "*.md", "prompts/*.md"]
+"transharness.native.deepseek" = ["*.yml", "*.json"]
+"transharness.native.deepseek.construction" = ["*.json", "*.ts", "*.mjs", "agent_files/*.py", "agent_files/*.md"]
+"transharness.native.deepseek.sdk" = ["LICENSE"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

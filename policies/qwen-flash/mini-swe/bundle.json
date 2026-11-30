@@ -1,0 +1,52 @@
+{
+  "name": "transharness-qwen-flash-mini-swe",
+  "parent": "base-harness",
+  "slots": {
+    "agent_loop": [
+      "plugins/keep-checks-runnable.py",
+      "plugins/reuse-existing-behaviour-before-implementing.py"
+    ],
+    "observation": [],
+    "tools": [],
+    "context_mgmt": [],
+    "completion": [
+      "plugins/run-requirement-checks-before-submit.py",
+      "plugins/existing-checks-before-submit.py"
+    ]
+  },
+  "plugin_sha256": {
+    "plugins/keep-checks-runnable.py": "01fb9a69bf985d4ac0cb94fcb291749032aad4fdafa05b148ee51e48bd5475a0",
+    "plugins/reuse-existing-behaviour-before-implementing.py": "0b87705f963909c2019db76db45fb03285c108046e9f144c46175908c7490253",
+    "plugins/run-requirement-checks-before-submit.py": "ef51235a7a0f70e67f4856ca4ae4d9b7331b5c3e4e6151ee1e8e946e80bdfa6d",
+    "plugins/existing-checks-before-submit.py": "f72cdc98249f51b48672e75b0c880f029c97c422cae74008c9a271b3944235f1"
+  },
+  "policies": [
+    {
+      "name": "keep-checks-runnable",
+      "slot": "agent_loop",
+      "path": "plugins/keep-checks-runnable.py"
+    },
+    {
+      "name": "reuse-existing-behaviour-before-implementing",
+      "slot": "agent_loop",
+      "path": "plugins/reuse-existing-behaviour-before-implementing.py"
+    },
+    {
+      "name": "run-requirement-checks-before-submit",
+      "slot": "completion",
+      "path": "plugins/run-requirement-checks-before-submit.py"
+    },
+    {
+      "name": "existing-checks-before-submit",
+      "slot": "completion",
+      "path": "plugins/existing-checks-before-submit.py"
+    }
+  ],
+  "policy_order": [
+    "plugins/keep-checks-runnable.py",
+    "plugins/reuse-existing-behaviour-before-implementing.py",
+    "plugins/run-requirement-checks-before-submit.py",
+    "plugins/existing-checks-before-submit.py"
+  ],
+  "harness": "mini-swe"
+}

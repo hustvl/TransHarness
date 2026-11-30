@@ -1,0 +1,13 @@
+--- a/apps/zcode-cli/packages/adapters/src/model/model-execution.ts
++++ b/apps/zcode-cli/packages/adapters/src/model/model-execution.ts
+@@ -743,7 +743,9 @@
+ 
+       text += decoder.decode(chunk.value, { stream: true });
+       if (text.length > MAX_BUSINESS_ERROR_BODY_CHARS) {
+-        await reader.cancel();
++        // Cancellation of a cloned body can wait for the original body consumer.
++        // Return first so that consumer can start; retain the inspection size bound.
++        void reader.cancel().catch(() => {});
+         return undefined;
+       }
+     }

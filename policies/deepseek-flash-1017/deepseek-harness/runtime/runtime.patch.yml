@@ -1,0 +1,17 @@
+- insert:
+    - id: transharness-module-reuse-existing-progress-signal
+      name: './transharness-module-reuse-existing-progress-signal.ts'
+    - id: transharness-module-spec-authority
+      name: './transharness-module-spec-authority.ts'
+    - id: transharness-module-test-failure-recheck
+      name: './transharness-module-test-failure-recheck.ts'
+    - id: transharness-module-align-new-code-with-analogue
+      name: './transharness-module-align-new-code-with-analogue.ts'
+    - id: transharness-module-rewrite-new-interface-shape
+      name: './transharness-module-rewrite-new-interface-shape.ts'
+    - id: transharness-module-contract-shape-check
+      name: './transharness-module-contract-shape-check.ts'
+    - id: transharness-module-new-public-surface-reconciliation
+      name: './transharness-module-new-public-surface-reconciliation.ts'
+    - id: transharness-module-requirements-audit
+      name: './transharness-module-requirements-audit.ts'

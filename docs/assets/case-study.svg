@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080pt" height="630pt" viewBox="0 0 1080 630"><title>Evolved harness rules on the Koota task</title>
+<desc>Figure from the TransHarness paper.</desc>
+<g id="a-task-and-requirement">
+<text x="14" y="28" font-family="Comic Sans MS" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#376A9A" transform="rotate(0,14,28)">(a) Task</text>
+<rect x="14" y="42" width="240" height="418" rx="7" fill="#FFFFFF" stroke="#C3D9F4" stroke-width="0.8"/>
+<rect x="15" y="43" width="238" height="104" rx="6" fill="#EAF2F8" stroke="#EAF2F8" stroke-width="0"/>
+<rect x="15" y="43" width="238" height="2" rx="1" fill="#6B94B6" stroke="#6B94B6" stroke-width="0"/>
+<text x="30" y="67" font-family="Comic Sans MS" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,30,67)">Add value-based query</text>
+<text x="30" y="90" font-family="Comic Sans MS" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,30,90)">predicates to Koota</text>
+<text x="30" y="115" font-family="Comic Sans MS" font-size="15" font-weight="400" font-style="normal" text-anchor="start" fill="#376A9A" transform="rotate(0,30,115)">DeepSWE v1.1  |  Task ID:</text>
+<text x="30" y="135" font-family="Comic Sans MS" font-size="15" font-weight="400" font-style="normal" text-anchor="start" fill="#376A9A" transform="rotate(0,30,135)">koota-query-predicates</text>
+<text x="30" y="172" font-family="Comic Sans MS" font-size="17" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,30,172)">Filters must stay correct</text>
+<text x="30" y="193" font-family="Comic Sans MS" font-size="17" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,30,193)">when object values change.</text>
+<text x="134" y="226" font-family="Comic Sans MS" font-size="17" font-weight="700" font-style="normal" text-anchor="middle" fill="#376A9A" transform="rotate(0,134,226)">Object p moves left</text>
+<text x="62" y="251" font-family="Comic Sans MS" font-size="15" font-weight="700" font-style="normal" text-anchor="middle" fill="#376A9A" transform="rotate(0,62,251)">After</text>
+<text x="206" y="251" font-family="Comic Sans MS" font-size="15" font-weight="700" font-style="normal" text-anchor="middle" fill="#67717A" transform="rotate(0,206,251)">Before</text>
+<polyline points="187,273 81,273" fill="none" stroke="#376A9A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="81,273 84.46410161513775,271.0 84.46410161513775,275.0" fill="#376A9A" stroke="none" stroke-width=".75" stroke-linejoin="round"/>
+<polyline points="36,294 231,294" fill="none" stroke="#67717A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="231,294 227.53589838486224,296.0 227.53589838486224,292.0" fill="#67717A" stroke="none" stroke-width=".75" stroke-linejoin="round"/>
+<polyline points="62,290 62,298" fill="none" stroke="#67717A" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="313" font-family="Comic Sans MS" font-size="15" font-weight="400" font-style="normal" text-anchor="middle" fill="#376A9A" transform="rotate(0,62,313)">−1</text>
+<polyline points="134,290 134,298" fill="none" stroke="#67717A" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="134" y="313" font-family="Comic Sans MS" font-size="15" font-weight="400" font-style="normal" text-anchor="middle" fill="#67717A" transform="rotate(0,134,313)">0</text>
+<polyline points="206,290 206,298" fill="none" stroke="#67717A" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="206" y="313" font-family="Comic Sans MS" font-size="15" font-weight="400" font-style="normal" text-anchor="middle" fill="#376A9A" transform="rotate(0,206,313)">+1</text>
+<polyline points="62,285 62,291" fill="none" stroke="#A5BECE" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62" cy="273" r="10.5" fill="#6B94B6" stroke="#6B94B6"/>
+<text x="62" y="277.5" font-family="Comic Sans MS" font-size="14.5" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF" transform="rotate(0,62,277.5)">p</text>
+<polyline points="206,285 206,291" fill="none" stroke="#A5BECE" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="206" cy="273" r="10.5" fill="#FFFFFF" stroke="#FFFFFF"/>
+<circle cx="206" cy="273" r="10.5" fill="#FFFFFF" stroke="#6B94B6"/>
+<text x="206" y="277.5" font-family="Comic Sans MS" font-size="14.5" font-weight="700" font-style="normal" text-anchor="middle" fill="#376A9A" transform="rotate(0,206,277.5)">p</text>
+<text x="235" y="299" font-family="Comic Sans MS" font-size="14" font-weight="400" font-style="normal" text-anchor="start" fill="#67717A" transform="rotate(0,235,299)">x</text>
+<text x="134" y="346" font-family="Comic Sans MS" font-size="16.5" font-weight="700" font-style="normal" text-anchor="middle" fill="#376A9A" transform="rotate(0,134,346)">Expected after the move</text>
+<rect x="30" y="359" width="208" height="46" rx="4" fill="#F7FAFF" stroke="#E3EBF5" stroke-width="0.55"/>
+<text x="40" y="376" font-family="Comic Sans MS" font-size="15.5" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,40,376)">Right of zero</text>
+<text x="40" y="395" font-family="Comic Sans MS" font-size="15" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,40,395)">x &gt; 0</text>
+<polyline points="139,381 134,381 134,401 139,401" fill="none" stroke="#67717A" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="173,381 178,381 178,401 173,401" fill="none" stroke="#67717A" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="192" y="396" font-family="Comic Sans MS" font-size="13.5" font-weight="700" font-style="normal" text-anchor="start" fill="#67717A" transform="rotate(0,192,396)">Empty</text>
+<rect x="30" y="409" width="208" height="46" rx="4" fill="#F7FAFF" stroke="#E3EBF5" stroke-width="0.55"/>
+<text x="40" y="426" font-family="Comic Sans MS" font-size="15.5" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,40,426)">Not right of zero</text>
+<text x="40" y="445" font-family="Comic Sans MS" font-size="15" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,40,445)">NOT(x&gt;0)</text>
+<polyline points="139,431 134,431 134,451 139,451" fill="none" stroke="#376A9A" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="173,431 178,431 178,451 173,451" fill="none" stroke="#376A9A" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="156" cy="441" r="10.5" fill="#6B94B6" stroke="#6B94B6"/>
+<text x="156" y="445.5" font-family="Comic Sans MS" font-size="14.5" font-weight="700" font-style="normal" text-anchor="middle" fill="#FFFFFF" transform="rotate(0,156,445.5)">p</text>
+<text x="192" y="446" font-family="Comic Sans MS" font-size="13.5" font-weight="700" font-style="normal" text-anchor="start" fill="#376A9A" transform="rotate(0,192,446)">Found</text>
+</g>
+<g id="b-two-actual-evolved-harness-patches">
+<text x="272" y="28" font-family="Comic Sans MS" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#376A9A" transform="rotate(0,272,28)">(b) Rules evolved on source tasks</text>
+<rect x="272" y="42" width="436" height="202" rx="6" fill="#FFFFFF" stroke="#CFDCEB" stroke-width="0.8"/>
+<rect x="273" y="43" width="434" height="31" rx="5" fill="#EEF3F7" stroke="#EEF3F7" stroke-width="0"/>
+<rect x="273" y="43" width="434" height="2" rx="1" fill="#6B94B6" stroke="#6B94B6" stroke-width="0"/>
+<text x="288" y="65" font-family="Comic Sans MS" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#376A9A" transform="rotate(0,288,65)">Self-Harness</text>
+<rect x="284" y="80" width="412" height="122" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<rect x="285" y="81" width="21" height="120" rx="3" fill="#F2FAF7" stroke="#F2FAF7" stroke-width="0"/>
+<polyline points="306,86 306,197" fill="none" stroke="#E2EAF0" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290" y="95" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="112" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="129" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="163" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="180" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="197" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="312.0" y="95" font-family="Consolas,monospace" font-size="15.8" fill="#263746">gap</text>
+<text x="346.74765625" y="95" font-family="Consolas,monospace" font-size="15.8" fill="#263746">=</text>
+<text x="364.121484375" y="95" font-family="Consolas,monospace" font-size="15.8" fill="#263746">self</text>
+<text x="398.869140625" y="95" font-family="Consolas,monospace" font-size="15.8" fill="#263746">.</text>
+<text x="407.5560546875" y="95" font-family="Consolas,monospace" font-size="15.8" fill="#263746">_verification_gap</text>
+<text x="555.2335937500001" y="95" font-family="Consolas,monospace" font-size="15.8" fill="#263746">(</text>
+<text x="563.9205078125001" y="95" font-family="Consolas,monospace" font-size="15.8" fill="#263746">)</text>
+<text x="312.0" y="112" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">if</text>
+<text x="338.0607421875" y="112" font-family="Consolas,monospace" font-size="15.8" fill="#263746">gap</text>
+<text x="372.8083984375" y="112" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">is</text>
+<text x="398.869140625" y="112" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">None</text>
+<text x="433.61679687500003" y="112" font-family="Consolas,monospace" font-size="15.8" fill="#263746">:</text>
+<text x="329.373828125" y="129" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">return</text>
+<text x="390.1822265625" y="129" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">None</text>
+<text x="312.0" y="146" font-family="Consolas,monospace" font-size="15.8" fill="#263746">...</text>
+<text x="312.0" y="163" font-family="Consolas,monospace" font-size="15.8" fill="#263746">content</text>
+<text x="381.4953125" y="163" font-family="Consolas,monospace" font-size="15.8" fill="#263746">=</text>
+<text x="398.869140625" y="163" font-family="Consolas,monospace" font-size="15.8" fill="#263746">(</text>
+<text x="329.373828125" y="180" font-family="Consolas,monospace" font-size="15.8" fill="#263746">self</text>
+<text x="364.121484375" y="180" font-family="Consolas,monospace" font-size="15.8" fill="#263746">.</text>
+<text x="372.8083984375" y="180" font-family="Consolas,monospace" font-size="15.8" fill="#263746">_render_verification_gate_feedback</text>
+<text x="668.1634765625001" y="180" font-family="Consolas,monospace" font-size="15.8" fill="#263746">(</text>
+<text x="346.74765625" y="197" font-family="Consolas,monospace" font-size="15.8" fill="#263746">gap</text>
+<text x="372.8083984375" y="197" font-family="Consolas,monospace" font-size="15.8" fill="#263746">)</text>
+<text x="381.4953125" y="197" font-family="Consolas,monospace" font-size="15.8" fill="#263746">)</text>
+<rect x="284" y="202" width="412" height="40" rx="4" fill="#EEF3F7" stroke="#EEF3F7" stroke-width="0"/>
+<text x="490.0" y="219" font-family="Comic Sans MS" font-size="15.2" font-weight="400" font-style="normal" text-anchor="middle" fill="#376A9A" transform="rotate(0,490.0,219)">Before submission: check test evidence.</text>
+<text x="490.0" y="236" font-family="Comic Sans MS" font-size="15.2" font-weight="400" font-style="normal" text-anchor="middle" fill="#376A9A" transform="rotate(0,490.0,236)">A verified run receives no extra reminder.</text>
+<rect x="272" y="258" width="436" height="202" rx="6" fill="#FFFFFF" stroke="#B9D7CC" stroke-width="0.8"/>
+<rect x="273" y="259" width="434" height="31" rx="5" fill="#EAF5F0" stroke="#EAF5F0" stroke-width="0"/>
+<rect x="273" y="259" width="434" height="2" rx="1" fill="#629B8E" stroke="#629B8E" stroke-width="0"/>
+<text x="288" y="281" font-family="Comic Sans MS" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#248271" transform="rotate(0,288,281)">TransHarness</text>
+<rect x="284" y="296" width="412" height="122" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<rect x="285" y="297" width="21" height="120" rx="3" fill="#F2FAF7" stroke="#F2FAF7" stroke-width="0"/>
+<polyline points="306,302 306,413" fill="none" stroke="#E2EAF0" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290" y="311" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="328" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="345" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="362" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="379" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="396" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="290" y="413" font-family="Consolas,monospace" font-size="15.5" fill="#248271">+</text>
+<text x="312.0" y="311" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">if</text>
+<text x="338.0607421875" y="311" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">not</text>
+<text x="372.8083984375" y="311" font-family="Consolas,monospace" font-size="15.8" fill="#263746">verification_command</text>
+<text x="546.5466796875" y="311" font-family="Consolas,monospace" font-size="15.8" fill="#263746">(</text>
+<text x="555.2335937500001" y="311" font-family="Consolas,monospace" font-size="15.8" fill="#263746">command</text>
+<text x="616.0419921875" y="311" font-family="Consolas,monospace" font-size="15.8" fill="#263746">)</text>
+<text x="624.72890625" y="311" font-family="Consolas,monospace" font-size="15.8" fill="#263746">:</text>
+<text x="329.373828125" y="328" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">return</text>
+<text x="390.1822265625" y="328" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">None</text>
+<text x="312.0" y="345" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">if</text>
+<text x="338.0607421875" y="345" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">not</text>
+<text x="372.8083984375" y="345" font-family="Consolas,monospace" font-size="15.8" fill="#263746">passed_output</text>
+<text x="485.73828125" y="345" font-family="Consolas,monospace" font-size="15.8" fill="#263746">(</text>
+<text x="494.4251953125" y="345" font-family="Consolas,monospace" font-size="15.8" fill="#263746">output_text</text>
+<text x="589.98125" y="345" font-family="Consolas,monospace" font-size="15.8" fill="#263746">(</text>
+<text x="329.373828125" y="362" font-family="Consolas,monospace" font-size="15.8" fill="#263746">event</text>
+<text x="372.8083984375" y="362" font-family="Consolas,monospace" font-size="15.8" fill="#263746">.</text>
+<text x="381.4953125" y="362" font-family="Consolas,monospace" font-size="15.8" fill="#263746">observation</text>
+<text x="477.05136718750003" y="362" font-family="Consolas,monospace" font-size="15.8" fill="#263746">)</text>
+<text x="485.73828125" y="362" font-family="Consolas,monospace" font-size="15.8" fill="#263746">)</text>
+<text x="494.4251953125" y="362" font-family="Consolas,monospace" font-size="15.8" fill="#263746">:</text>
+<text x="329.373828125" y="379" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">return</text>
+<text x="390.1822265625" y="379" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">None</text>
+<text x="312.0" y="396" font-family="Consolas,monospace" font-size="15.8" fill="#263746">self</text>
+<text x="346.74765625" y="396" font-family="Consolas,monospace" font-size="15.8" fill="#263746">.</text>
+<text x="355.4345703125" y="396" font-family="Consolas,monospace" font-size="15.8" fill="#263746">sent</text>
+<text x="398.869140625" y="396" font-family="Consolas,monospace" font-size="15.8" fill="#263746">=</text>
+<text x="416.24296875000005" y="396" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">True</text>
+<text x="312.0" y="413" font-family="Consolas,monospace" font-size="15.8" fill="#376A9A">return</text>
+<text x="372.8083984375" y="413" font-family="Consolas,monospace" font-size="15.8" fill="#263746">Effect</text>
+<text x="424.9298828125" y="413" font-family="Consolas,monospace" font-size="15.8" fill="#263746">(</text>
+<text x="433.61679687500003" y="413" font-family="Consolas,monospace" font-size="15.8" fill="#248271">"message"</text>
+<text x="511.79902343750007" y="413" font-family="Consolas,monospace" font-size="15.8" fill="#263746">,</text>
+<text x="529.1728515625" y="413" font-family="Consolas,monospace" font-size="15.8" fill="#263746">self</text>
+<text x="563.9205078125001" y="413" font-family="Consolas,monospace" font-size="15.8" fill="#263746">.</text>
+<text x="572.607421875" y="413" font-family="Consolas,monospace" font-size="15.8" fill="#263746">intervention</text>
+<text x="676.850390625" y="413" font-family="Consolas,monospace" font-size="15.8" fill="#263746">)</text>
+<rect x="284" y="418" width="412" height="40" rx="4" fill="#EAF5F0" stroke="#EAF5F0" stroke-width="0"/>
+<text x="490.0" y="435" font-family="Comic Sans MS" font-size="15.2" font-weight="400" font-style="normal" text-anchor="middle" fill="#248271" transform="rotate(0,490.0,435)">After passing tests: review requirements.</text>
+<text x="490.0" y="452" font-family="Comic Sans MS" font-size="15.2" font-weight="400" font-style="normal" text-anchor="middle" fill="#248271" transform="rotate(0,490.0,452)">The model designs the tests and repair.</text>
+</g>
+<g id="c-two-observed-target-executions">
+<text x="726" y="28" font-family="Comic Sans MS" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#376A9A" transform="rotate(0,726,28)">(c) Execution on Koota</text>
+<rect x="726" y="42" width="340" height="202" rx="6" fill="#FFFFFF" stroke="#CFDCEB" stroke-width="0.8"/>
+<rect x="727" y="43" width="338" height="31" rx="5" fill="#EEF3F7" stroke="#EEF3F7" stroke-width="0"/>
+<text x="742" y="65" font-family="Comic Sans MS" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#376A9A" transform="rotate(0,742,65)">Self-Harness</text>
+<polyline points="711,141 723,141" fill="none" stroke="#376A9A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="723,141 719.5358983848622,143.0 719.5358983848622,139.0" fill="#376A9A" stroke="none" stroke-width=".75" stroke-linejoin="round"/>
+<rect x="726" y="258" width="340" height="202" rx="6" fill="#FFFFFF" stroke="#B9D7CC" stroke-width="0.8"/>
+<rect x="727" y="259" width="338" height="31" rx="5" fill="#EAF5F0" stroke="#EAF5F0" stroke-width="0"/>
+<text x="742" y="281" font-family="Comic Sans MS" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#248271" transform="rotate(0,742,281)">TransHarness</text>
+<polyline points="711,357 723,357" fill="none" stroke="#248271" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="723,357 719.5358983848622,359.0 719.5358983848622,355.0" fill="#248271" stroke="none" stroke-width=".75" stroke-linejoin="round"/>
+<circle cx="750" cy="98" r="3" fill="#FFFFFF" stroke="#376A9A"/>
+<text x="764" y="103" font-family="Comic Sans MS" font-size="16.0" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,764,103)">Model-written tests pass</text>
+<circle cx="750" cy="148" r="3" fill="#FFFFFF" stroke="#376A9A"/>
+<text x="764" y="153" font-family="Comic Sans MS" font-size="16.0" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,764,153)">Gate accepts test evidence</text>
+<circle cx="750" cy="180" r="3" fill="#FFFFFF" stroke="#376A9A"/>
+<text x="764" y="185" font-family="Comic Sans MS" font-size="16.0" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,764,185)">No further review is requested</text>
+<text x="764" y="121" font-family="Comic Sans MS" font-size="15.0" font-weight="400" font-style="normal" text-anchor="start" fill="#67717A" transform="rotate(0,764,121)">OR value updates not exercised</text>
+<polyline points="750,110 750,139" fill="none" stroke="#376A9A" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="750,139 748.0,135.53589838486224 752.0,135.53589838486224" fill="#376A9A" stroke="none" stroke-width=".75" stroke-linejoin="round"/>
+<polyline points="750,154 750,171" fill="none" stroke="#376A9A" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="750,171 748.0,167.53589838486224 752.0,167.53589838486224" fill="#376A9A" stroke="none" stroke-width=".75" stroke-linejoin="round"/>
+<rect x="738" y="211" width="316" height="25" rx="4" fill="#FBEDE9" stroke="#FBEDE9" stroke-width="0"/>
+<circle cx="751" cy="223.5" r="7" fill="#FFF0EB" stroke="#FFF0EB"/>
+<polyline points="748.2,220.7 753.8,226.3" fill="none" stroke="#B95348" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="753.8,220.7 748.2,226.3" fill="none" stroke="#B95348" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="907" y="229" font-family="Comic Sans MS" font-size="16.0" font-weight="700" font-style="normal" text-anchor="middle" fill="#B95348" transform="rotate(0,907,229)">Benchmark: OR-update fails</text>
+<g id="c-the-observed-review-test-repair">
+<circle cx="750" cy="304" r="3" fill="#FFFFFF" stroke="#248271"/>
+<text x="764" y="309" font-family="Comic Sans MS" font-size="16.0" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,764,309)">Passing tests trigger review</text>
+<circle cx="750" cy="348" r="3" fill="#FFFFFF" stroke="#248271"/>
+<text x="764" y="353" font-family="Comic Sans MS" font-size="16.0" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,764,353)">Model adds a NOT-update test</text>
+<circle cx="750" cy="392" r="3" fill="#FFFFFF" stroke="#248271"/>
+<text x="764" y="397" font-family="Comic Sans MS" font-size="16.0" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,764,397)">Model repairs and re-tests</text>
+<polyline points="750,312 750,339" fill="none" stroke="#248271" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="750,339 748.0,335.53589838486226 752.0,335.53589838486226" fill="#248271" stroke="none" stroke-width=".75" stroke-linejoin="round"/>
+<polyline points="750,356 750,383" fill="none" stroke="#248271" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="750,383 748.0,379.53589838486226 752.0,379.53589838486226" fill="#248271" stroke="none" stroke-width=".75" stroke-linejoin="round"/>
+<polyline points="750,400 750,425" fill="none" stroke="#248271" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="750,425 748.0,421.53589838486226 752.0,421.53589838486226" fill="#248271" stroke="none" stroke-width=".75" stroke-linejoin="round"/>
+<text x="764" y="326" font-family="Comic Sans MS" font-size="15.0" font-weight="400" font-style="normal" text-anchor="start" fill="#248271" transform="rotate(0,764,326)">“Re-read each requirement”</text>
+<text x="764" y="370" font-family="Comic Sans MS" font-size="15.0" font-weight="400" font-style="normal" text-anchor="start" fill="#B95348" transform="rotate(0,764,370)">Fails: predicate / NOT share a key</text>
+<rect x="764" y="403" width="278" height="21" rx="3" fill="#EAF5F0" stroke="#EAF5F0" stroke-width="0"/>
+<text x="844.748193359375" y="419" font-family="Consolas,monospace" font-size="16.3" fill="#248271">+ modifier.id</text>
+<rect x="738" y="430" width="316" height="24" rx="4" fill="#EAF5F0" stroke="#EAF5F0" stroke-width="0"/>
+<circle cx="751" cy="442" r="7" fill="#E6F7EF" stroke="#E6F7EF"/>
+<polyline points="747.2,442 749.9,444.6 755.1,439" fill="none" stroke="#248271" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="907" y="448" font-family="Comic Sans MS" font-size="15.8" font-weight="700" font-style="normal" text-anchor="middle" fill="#248271" transform="rotate(0,907,448)">Benchmark: all 43 tests pass</text>
+</g>
+</g>
+<g id="d-original-and-evolved-native-results">
+<rect x="14" y="478" width="1052" height="138" rx="5" fill="#FFFFFF" stroke="#D4DFEB" stroke-width="0.8"/>
+<rect x="902" y="480" width="148" height="127" rx="4" fill="#EAF5F0" stroke="#EAF5F0" stroke-width="0"/>
+<rect x="902" y="480" width="148" height="2" rx="1" fill="#629B8E" stroke="#629B8E" stroke-width="0"/>
+<text x="30" y="509" font-family="Comic Sans MS" font-size="18" font-weight="700" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,30,509)">(d) Shared benchmark test results</text>
+<text x="552" y="500" font-family="Comic Sans MS" font-size="17" font-weight="700" font-style="normal" text-anchor="middle" fill="#263746" transform="rotate(0,552,500)">Original harness</text>
+<text x="552" y="527" font-family="Comic Sans MS" font-size="23" font-weight="700" font-style="normal" text-anchor="middle" fill="#B95348" transform="rotate(0,552,527)">41/43</text>
+<text x="768" y="500" font-family="Comic Sans MS" font-size="17" font-weight="700" font-style="normal" text-anchor="middle" fill="#263746" transform="rotate(0,768,500)">Self-Harness</text>
+<text x="768" y="527" font-family="Comic Sans MS" font-size="23" font-weight="700" font-style="normal" text-anchor="middle" fill="#B95348" transform="rotate(0,768,527)">42/43</text>
+<text x="974" y="500" font-family="Comic Sans MS" font-size="17" font-weight="700" font-style="normal" text-anchor="middle" fill="#248271" transform="rotate(0,974,500)">TransHarness</text>
+<text x="974" y="527" font-family="Comic Sans MS" font-size="23" font-weight="700" font-style="normal" text-anchor="middle" fill="#248271" transform="rotate(0,974,527)">43/43</text>
+<polyline points="30,538 1050,538" fill="none" stroke="#D4DFEB" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="30,568 1050,568" fill="none" stroke="#ECF1F6" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="30,590 1050,590" fill="none" stroke="#ECF1F6" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="560" font-family="Comic Sans MS" font-size="17" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,30,560)">OR: update combined-condition matches</text>
+<circle cx="552" cy="555" r="8" fill="#E6F7EF" stroke="#E6F7EF"/>
+<polyline points="548.2,555 550.9,557.6 556.1,552" fill="none" stroke="#248271" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="768" cy="555" r="8" fill="#FFF0EB" stroke="#FFF0EB"/>
+<polyline points="765.2,552.2 770.8,557.8" fill="none" stroke="#B95348" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="770.8,552.2 765.2,557.8" fill="none" stroke="#B95348" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="974" cy="555" r="8" fill="#E6F7EF" stroke="#E6F7EF"/>
+<polyline points="970.2,555 972.9,557.6 978.1,552" fill="none" stroke="#248271" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="582" font-family="Comic Sans MS" font-size="17" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,30,582)">Changed: track changes to matches</text>
+<circle cx="552" cy="577" r="8" fill="#FFF0EB" stroke="#FFF0EB"/>
+<polyline points="549.2,574.2 554.8,579.8" fill="none" stroke="#B95348" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="554.8,574.2 549.2,579.8" fill="none" stroke="#B95348" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="768" cy="577" r="8" fill="#E6F7EF" stroke="#E6F7EF"/>
+<polyline points="764.2,577 766.9,579.6 772.1,574" fill="none" stroke="#248271" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="974" cy="577" r="8" fill="#E6F7EF" stroke="#E6F7EF"/>
+<polyline points="970.2,577 972.9,579.6 978.1,574" fill="none" stroke="#248271" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="604" font-family="Comic Sans MS" font-size="17" font-weight="400" font-style="normal" text-anchor="start" fill="#263746" transform="rotate(0,30,604)">Removed: track removals from matches</text>
+<circle cx="552" cy="599" r="8" fill="#FFF0EB" stroke="#FFF0EB"/>
+<polyline points="549.2,596.2 554.8,601.8" fill="none" stroke="#B95348" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="554.8,596.2 549.2,601.8" fill="none" stroke="#B95348" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="768" cy="599" r="8" fill="#E6F7EF" stroke="#E6F7EF"/>
+<polyline points="764.2,599 766.9,601.6 772.1,596" fill="none" stroke="#248271" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="974" cy="599" r="8" fill="#E6F7EF" stroke="#E6F7EF"/>
+<polyline points="970.2,599 972.9,601.6 978.1,596" fill="none" stroke="#248271" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TransHarness evolves intervention policies that transfer across coding-agent benchmarks.">
+  <link rel="canonical" href="https://hustvl.github.io/TransHarness/">
+  <title>TransHarness: From Benchmark Overfitting to Transferable Harness Evolution</title>
+  <link rel="icon" href="assets/mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="app.js?v=3" defer></script>
+</head>
+<body id="main">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="paper-header wrap">
+    <img class="project-mark" src="assets/mark.svg?v=4" width="64" height="64" alt="">
+    <h1>
+      <span class="project-name">TransHarness</span>
+      <span class="paper-title"><span>From Benchmark Overfitting</span> <span>to Transferable Harness Evolution</span></span>
+    </h1>
+    <div class="authors"><p>Tianze Xia<sup>1,†</sup>, Zimo Wang<sup>1,†</sup>, Heng Tong<sup>1,†</sup>, Zhaoxiang Liu<sup>2</sup>, Shiguo Lian<sup>2</sup>,  Fan Huang<sup>3</sup>, Wenyu Liu<sup>1</sup>, Yunchao Wei<sup>4</sup>, Xinggang Wang<sup>1,*</sup></p><p class="affiliations"><span><sup>1</sup> Huazhong University of Science and Technology</span><span><sup>2</sup> Unicom Data Intelligence, China Unicom</span><span><sup>3</sup> Xiamen University</span><span><sup>4</sup> Beijing Jiaotong University</span></p><p class="author-note">† Equal contribution &nbsp; · &nbsp; * Corresponding author</p></div>
+    <nav class="project-links" aria-label="Project resources">
+      <a href="https://arxiv.org/abs/2611.33757">arXiv</a>
+      <a href="https://github.com/hustvl/TransHarness" data-repo-path="README.md" data-code-link>Code</a>
+      <a href="https://huggingface.co/datasets/hustvl/TransHarness">Evolution Set</a>
+      <a href="#citation">BibTeX</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="content">
+    <figure class="teaser paper-figure">
+      <a href="assets/motivation.svg" data-enlarge aria-label="Enlarge the benchmark overfitting figure">
+        <img src="assets/motivation.svg" width="1440" height="600" alt="Meta-Harness improves on evolution tasks but loses performance on DeepSWE. An evolved simple harness still trails a mature harness. Regressions can outweigh recovered failures.">
+      </a>
+      <figcaption>Gains on evolution tasks can reverse on a new benchmark. Even when a change recovers failures, regressions can erase its benefit.</figcaption>
+    </figure>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p>Harness evolution offers a path to improving coding agents without updating model weights. However, existing methods can overfit their evolution benchmarks, producing gains that fail to carry over to new tasks. To address this challenge, we introduce Transferable Harness Evolution (TransHarness), which evolves harness intervention policies from same-task success–failure contrasts. These policies couple execution-context triggers with diagnostic guidance, enabling task-dependent checks and corrections beyond the source executions. Cross-task replay and independent semantic selection retain policies that intervene selectively and ground corrections in current-task evidence rather than source-specific solutions. We further curate an independent evolution set for cross-distribution transfer and conduct a cross-benchmark evaluation covering multiple strong models and a range of lightweight and mature harnesses. Experiments show that, with only 300 source trajectories from outside the test distribution, TransHarness further improves strong agents across distinct target benchmarks, demonstrating transferable harness evolution beyond benchmark overfitting. Specifically, TransHarness achieves state-of-the-art scores of 76.4% on DeepSWE v1.1 and 95.5% on Terminal-Bench 2.1, surpassing the strongest baseline model, GPT-6 Astra, by 2.4 and 5.6 percentage points, respectively.</p>
+    </section>
+
+    <section id="method">
+      <h2>Method</h2>
+      <p>TransHarness evolves <strong>when a harness intervenes and how it guides the agent</strong>. Contrasting successful and failed executions of the same task reveals where the agent overlooked relevant evidence. Each candidate policy pairs an execution trigger with diagnostic guidance. Replay checks when the trigger fires across archived executions, and independent semantic review checks whether the guidance can apply to new tasks.</p>
+      <figure class="paper-figure">
+        <a href="assets/method.svg" data-enlarge aria-label="Enlarge the TransHarness method figure">
+          <img src="assets/method.svg" width="580" height="292" loading="lazy" alt="TransHarness contrasts successful and failed executions, refines and selects interventions, then applies them in context.">
+        </a>
+        <figcaption>During execution, a selected policy reads the current event and history. When its trigger fires, it supplies guidance grounded in the requirements and evidence of the task at hand.</figcaption>
+      </figure>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <p>TransHarness reaches <strong>76.4% on DeepSWE v1.1</strong> and <strong>95.5% on Terminal-Bench 2.1</strong>, improving the corresponding DeepSeek harnesses by 3.2 and 5.6 percentage points.</p>
+      <figure class="paper-figure result-figure">
+        <a href="assets/table-1.svg" data-enlarge aria-label="Enlarge the paper’s results table">
+          <img src="assets/table-1.svg" loading="lazy" alt="Table 1. Success rates on DeepSWE v1.1 and Terminal-Bench 2.1 for public references, base harnesses, and TransHarness.">
+        </a>
+        <figcaption>Success rates for base and evolved harnesses. TransHarness improves DeepSeek, Qwen, and GLM across both benchmarks.</figcaption>
+      </figure>
+    </section>
+
+    <section id="transfer">
+      <h2>Transfer under distribution shift</h2>
+      <p>We selected 100 SWE-bench Pro tasks, favoring tasks with low historical resolution rates while retaining coverage across all 11 repositories in the source pool. The resulting set shares no repositories with DeepSWE v1.1 and differs from both target benchmarks in task type and application domain.</p>
+      <figure class="paper-figure">
+        <a href="assets/source-distribution.svg?v=2" data-enlarge aria-label="Enlarge the task distribution comparison">
+          <img src="assets/source-distribution.svg?v=2" width="506" height="220" loading="lazy" alt="Task types and application domains across the independent evolution set and both target benchmarks, with total variation distances for independent and within-benchmark evolution sets.">
+        </a>
+        <figcaption>For the same target subsets, an independent evolution set differs more in task type and application domain than a set drawn from the target benchmark.</figcaption>
+      </figure>
+
+      <h3>Performance on unseen requirement combinations</h3>
+      <p>We measure transfer on target tasks whose exact combination of requirements is absent from the evolution set. All four DeepSeek configurations show positive mean gains on this subset. The comparison below shows how those gains relate to performance on the full benchmarks.</p>
+      <figure class="gain-figure" aria-label="Paired gains on unseen requirement combinations and all target tasks">
+        <fieldset class="gain-controls" hidden>
+          <legend>Evaluation subset</legend>
+          <label><input type="radio" name="gain-subset" value="ood" checked><span>Unseen combinations</span></label>
+          <label><input type="radio" name="gain-subset" value="all"><span>All tasks</span></label>
+        </fieldset>
+        <div class="gain-columns gain-header" aria-hidden="true">
+          <span>Base harness</span><span>Success-rate gain (points)</span><span>Gain [95% CI]</span>
+        </div>
+        <div class="gain-rows" aria-live="polite">
+          <div class="gain-columns gain-row" data-ood="14.6,6.2,25.0" data-all="3.2,-2.4,8.8" style="--mean:41%;--low:27%;--high:58.3333%">
+            <span class="gain-label">Mini-SWE <small>DeepSWE v1.1</small></span>
+            <span class="gain-track" aria-hidden="true"><span class="gain-interval"></span><span class="gain-dot"></span></span>
+            <span class="gain-value"><strong>+14.6</strong><small>[6.2, 25.0]</small></span>
+          </div>
+          <div class="gain-columns gain-row" data-ood="25.0,0.0,50.0" data-all="4.4,-5.3,14.2" style="--mean:58.3333%;--low:16.6667%;--high:100%">
+            <span class="gain-label">DeepSeek Harness <small>DeepSWE v1.1</small></span>
+            <span class="gain-track" aria-hidden="true"><span class="gain-interval"></span><span class="gain-dot"></span></span>
+            <span class="gain-value"><strong>+25.0</strong><small>[0.0, 50.0]</small></span>
+          </div>
+          <div class="gain-columns gain-row" data-ood="4.1,0.0,10.2" data-all="2.2,-4.5,9.0" style="--mean:23.5%;--low:16.6667%;--high:33.6667%">
+            <span class="gain-label">Terminus 2 <small>Terminal-Bench 2.1</small></span>
+            <span class="gain-track" aria-hidden="true"><span class="gain-interval"></span><span class="gain-dot"></span></span>
+            <span class="gain-value"><strong>+4.1</strong><small>[0.0, 10.2]</small></span>
+          </div>
+          <div class="gain-columns gain-row" data-ood="2.0,-6.1,10.2" data-all="5.6,-1.1,12.4" style="--mean:20%;--low:6.5%;--high:33.6667%">
+            <span class="gain-label">DeepSeek Harness <small>Terminal-Bench 2.1</small></span>
+            <span class="gain-track" aria-hidden="true"><span class="gain-interval"></span><span class="gain-dot"></span></span>
+            <span class="gain-value"><strong>+2.0</strong><small>[−6.1, 10.2]</small></span>
+          </div>
+        </div>
+        <div class="gain-columns gain-scale" aria-hidden="true">
+          <div class="gain-ticks"><span>−10</span><span>0</span><span>20</span><span>50</span></div>
+        </div>
+        <figcaption>Points show the gain over the base harness. Lines show 95% task-bootstrap confidence intervals. The unseen subset contains 16 of 113 DeepSWE tasks and 49 of 89 Terminal-Bench tasks.</figcaption>
+      </figure>
+
+      <h3>Case study in predicate-cache repair</h3>
+      <p>A DeepSWE task asks the agent to extend query behavior in Koota, a TypeScript library for entity-component state management. After the existing tests pass, an evolved policy prompts the agent to check whether they cover the new requirements. A test for negated updates exposes a cache-key collision, and the agent updates the cache key to distinguish different query modifiers.</p>
+      <figure class="paper-figure">
+        <a href="assets/case-study.svg" data-enlarge aria-label="Enlarge the Koota case study">
+          <img src="assets/case-study.svg" width="1080" height="630" loading="lazy" alt="A policy prompts a requirement audit after passing checks. The agent adds a NOT-update test, finds a cache-key collision, and fixes it. Base, Self-Harness, and TransHarness pass 41, 42, and 43 task-specific tests respectively.">
+        </a>
+        <figcaption>The resulting patch passes all 43 task-specific tests, compared with 41 for the base harness and 42 for Self-Harness. All three executions pass the same 172 regression tests.</figcaption>
+      </figure>
+    </section>
+
+    <section id="efficiency">
+      <h2>Evolution cost</h2>
+      <div class="figure-with-text">
+        <p>Starting from the same Mini-SWE harness, TransHarness achieves the highest DeepSWE v1.1 success rate among the compared methods while using the fewest evolution tokens. Replay and review use the existing trajectory archive, so candidate screening requires no new scored source executions in this comparison.</p>
+        <figure class="paper-figure">
+          <a href="assets/evolution-efficiency.svg" data-enlarge aria-label="Enlarge the evolution cost comparison">
+            <img src="assets/evolution-efficiency.svg" width="244.8" height="165.6" loading="lazy" alt="DeepSWE success versus evolution tokens. TransHarness scores 76.4 percent at 132.7 million evolution tokens.">
+          </a>
+          <figcaption>Evolution cost counts candidate construction and source validation. Archive collection and target evaluation are outside this budget.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="code">
+      <h2>Code and data</h2>
+      <p>The code supports trajectory collection, harness evolution, and evaluation. The independent evolution set contains 100 tasks with executable environments and verifiers.</p>
+      <p class="workflow-links">
+        <a href="https://github.com/hustvl/TransHarness/blob/main/README.md#quick-start" data-repo-path="README.md#quick-start">Quick Start</a>
+        <a href="https://github.com/hustvl/TransHarness/blob/main/README.md#released-harnesses" data-repo-path="README.md#released-harnesses">Released harnesses</a>
+        <a href="https://huggingface.co/datasets/hustvl/TransHarness">Download the evolution set</a>
+      </p>
+    </section>
+
+    <section id="citation">
+      <h2>BibTeX</h2>
+      <div class="citation">
+        <button type="button" id="copy-citation">Copy</button>
+        <pre><code id="bibtex">@misc{xia2026transharness,
+  title         = {TransHarness: From Benchmark Overfitting to Transferable Harness Evolution},
+  author        = {Xia, Tianze and Wang, Zimo and Tong, Heng and Liu, Zhaoxiang
+                   and Lian, Shiguo and Huang, Fan and Liu, Wenyu and Wei, Yunchao
+                   and Wang, Xinggang},
+  year          = {2026},
+  eprint        = {2611.33757},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.33757}
+}</code></pre>
+      </div>
+      <p id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <dialog id="figure-dialog" aria-label="Enlarged paper figure">
+    <button type="button" id="close-figure">Close</button>
+    <div class="figure-stage"><img id="expanded-figure" alt=""></div>
+  </dialog>
+</body>
+</html>

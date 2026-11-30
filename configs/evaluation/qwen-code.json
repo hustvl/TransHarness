@@ -1,0 +1,23 @@
+{
+  "agents": [
+    {
+      "import_path": "transharness.native.qwen_code.agent:TransHarnessQwenAgent",
+      "model_name": "qwen3.8-flash",
+      "kwargs": {
+        "cli_settings": "configs/qwen-code-settings.json",
+        "endpoint": "https://your-provider.example/v1"
+      }
+    }
+  ],
+  "native": {
+    "runtime": "/path/to/qwen-runtime"
+  },
+  "retry": {
+    "max_retries": 0
+  },
+  "environment": {
+    "type": "docker",
+    "delete": true,
+    "force_build": false
+  }
+}

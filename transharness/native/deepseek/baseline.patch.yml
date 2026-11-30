@@ -1,0 +1,7 @@
+# Disable task-answer web retrieval, consistently with the released baseline.
+- id: tool-web
+  disabled: true
+- id: web-search-deepseek
+  disabled: true
+- id: web-fetch-http
+  disabled: true

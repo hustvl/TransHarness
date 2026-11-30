@@ -1,0 +1,10 @@
+{
+  "qwen_code_version": "0.26.5",
+  "upstream_commit": "db0e4e24a0d89b211b2a15f4af2be22adac71dfc",
+  "npm_integrity": "sha512-iqcBqLQDmKvOtRcVvF78l7bf0NpdymGFBo0qNY0ausPezht+PLXkh15vnIILaBKtM4BabtHSv60xWftMomJ7hw==",
+  "cli_entry_sha256": "113efe4104a9fc66f507d34bfd6abbd896ceb77de47f4b468a0825a327fdc6a5",
+  "node_version": "22.23.4",
+  "node_archive_sha256": "1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce",
+  "acorn_version": "8.15.0",
+  "acorn_integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg=="
+}

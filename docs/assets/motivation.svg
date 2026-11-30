@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7in" height="2.9166666666666665in" viewBox="0 0 1440 600">
+<title>Motivation for transferable harness evolution</title><desc>Meta-Harness source gains reverse on independent target tasks; an evolved simple harness still trails a mature harness; horizontal bars show recovered failures and introduced regressions, alongside their net contribution. All shapes and text are editable vectors.</desc>
+<rect x="0" y="0" width="1440" height="600" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="231" y="37" font-family="Comic Sans MS" font-size="25" font-weight="bold" text-anchor="middle" fill="#203C52">(a) Source gain, target loss</text>
+<text x="231" y="88" font-family="Comic Sans MS" font-size="22" font-weight="bold" text-anchor="middle" fill="#203C52">Meta-Harness</text>
+<text x="693" y="37" font-family="Comic Sans MS" font-size="25" font-weight="bold" text-anchor="middle" fill="#203C52">(b) Improved, yet still behind</text>
+<text x="693" y="88" font-family="Comic Sans MS" font-size="22" font-weight="bold" text-anchor="middle" fill="#203C52">Terminal-Bench 2.0</text>
+<text x="1182" y="37" font-family="Comic Sans MS" font-size="24" font-weight="bold" text-anchor="middle" fill="#203C52">(c) Regressions can erase recovery gains.</text>
+<text x="1182" y="88" font-family="Comic Sans MS" font-size="22" font-weight="bold" text-anchor="middle" fill="#203C52">DeepSWE v1.1</text>
+<path d="M 462 63 L 462 614" fill="none" stroke="#DFE9EC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 924 63 L 924 614" fill="none" stroke="#DFE9EC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="a-cross-benchmark-transfer">
+<text x="231" y="133" font-family="Comic Sans MS" font-size="23" font-weight="normal" text-anchor="middle" fill="#203C52">Change in success rate (%)</text>
+<rect x="250" y="194" width="16" height="16" rx="0" fill="#168A78" stroke="#168A78" stroke-width="0"/>
+<text x="275" y="208" font-family="Comic Sans MS" font-size="20.5" font-weight="normal" text-anchor="start" fill="#203C52">Evolution set</text>
+<rect x="250" y="224" width="16" height="16" rx="0" fill="#D4615E" stroke="#D4615E" stroke-width="0"/>
+<text x="275" y="238" font-family="Comic Sans MS" font-size="20.5" font-weight="normal" text-anchor="start" fill="#203C52">Test set</text>
+<path d="M 72 520.0 L 78 520.0" fill="none" stroke="#203C52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="527.0" font-family="Comic Sans MS" font-size="21" font-weight="normal" text-anchor="end" fill="#203C52">−5</text>
+<path d="M 78 353.0 L 432 353.0" fill="none" stroke="#203C52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 72 353.0 L 78 353.0" fill="none" stroke="#203C52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="360.0" font-family="Comic Sans MS" font-size="21" font-weight="normal" text-anchor="end" fill="#203C52">0</text>
+<path d="M 72 186.0 L 78 186.0" fill="none" stroke="#203C52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="193.0" font-family="Comic Sans MS" font-size="21" font-weight="normal" text-anchor="end" fill="#203C52">5</text>
+<path d="M 78 186 L 78 520" fill="none" stroke="#203C52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="a-Meta-source">
+<title>a-Meta-source: 2</title>
+<rect x="130.5" y="286.20000000000005" width="87" height="66.79999999999995" rx="0" fill="#168A78" stroke="#168A78" stroke-width="0"/>
+<text x="174" y="272.20000000000005" font-family="Comic Sans MS" font-size="26" font-weight="bold" text-anchor="middle" fill="#168A78">+2.0</text>
+</g>
+<g id="a-Meta-target">
+<title>a-Meta-target: -4.12979351032</title>
+<rect x="306.5" y="353.0" width="87" height="137.93510324483748" rx="0" fill="#D4615E" stroke="#D4615E" stroke-width="0"/>
+<text x="350" y="517.9351032448375" font-family="Comic Sans MS" font-size="26" font-weight="bold" text-anchor="middle" fill="#D4615E">−4.1</text>
+</g>
+</g>
+<g id="b-simple-evolved-mature">
+<text x="693" y="133" font-family="Comic Sans MS" font-size="23" font-weight="normal" text-anchor="middle" fill="#203C52">Success rate (%)</text>
+<path d="M 535 520.0 L 896 520.0" fill="none" stroke="#203C52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 529 520.0 L 535 520.0" fill="none" stroke="#203C52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522" y="527.0" font-family="Comic Sans MS" font-size="21" font-weight="normal" text-anchor="end" fill="#203C52">0</text>
+<path d="M 535 436.5 L 896 436.5" fill="none" stroke="#DFE9EC" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 529 436.5 L 535 436.5" fill="none" stroke="#203C52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522" y="443.5" font-family="Comic Sans MS" font-size="21" font-weight="normal" text-anchor="end" fill="#203C52">20</text>
+<path d="M 535 353.0 L 896 353.0" fill="none" stroke="#DFE9EC" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 529 353.0 L 535 353.0" fill="none" stroke="#203C52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522" y="360.0" font-family="Comic Sans MS" font-size="21" font-weight="normal" text-anchor="end" fill="#203C52">40</text>
+<path d="M 535 269.5 L 896 269.5" fill="none" stroke="#DFE9EC" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 529 269.5 L 535 269.5" fill="none" stroke="#203C52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522" y="276.5" font-family="Comic Sans MS" font-size="21" font-weight="normal" text-anchor="end" fill="#203C52">60</text>
+<path d="M 529 186.0 L 535 186.0" fill="none" stroke="#203C52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522" y="193.0" font-family="Comic Sans MS" font-size="21" font-weight="normal" text-anchor="end" fill="#203C52">80</text>
+<path d="M 535 186 L 535 520" fill="none" stroke="#203C52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="b-simple">
+<title>b-simple: 24.1</title>
+<rect x="562.0" y="419.3825" width="70" height="100.6175" rx="0" fill="#A4C8DB" stroke="#A4C8DB" stroke-width="0"/>
+<text x="597" y="405.3825" font-family="Comic Sans MS" font-size="26" font-weight="bold" text-anchor="middle" fill="#3D7FA6">24.1</text>
+</g>
+<text x="597" y="561" font-family="Comic Sans MS" font-size="23" font-weight="normal" text-anchor="middle" fill="#203C52">Simple</text>
+<text x="597" y="590" font-family="Comic Sans MS" font-size="23" font-weight="normal" text-anchor="middle" fill="#203C52">harness</text>
+<g id="b-evolved">
+<title>b-evolved: 46.111</title>
+<rect x="678.0" y="327.486575" width="70" height="192.51342499999998" rx="0" fill="#3D7FA6" stroke="#3D7FA6" stroke-width="0"/>
+<text x="713" y="313.486575" font-family="Comic Sans MS" font-size="26" font-weight="bold" text-anchor="middle" fill="#3D7FA6">46.1</text>
+</g>
+<text x="713" y="561" font-family="Comic Sans MS" font-size="23" font-weight="normal" text-anchor="middle" fill="#203C52">Evolved</text>
+<text x="713" y="590" font-family="Comic Sans MS" font-size="23" font-weight="normal" text-anchor="middle" fill="#203C52">harness</text>
+<g id="b-mature">
+<title>b-mature: 60.7</title>
+<rect x="794.0" y="266.5775" width="70" height="253.4225" rx="0" fill="#168A78" stroke="#168A78" stroke-width="0"/>
+<text x="829" y="252.5775" font-family="Comic Sans MS" font-size="26" font-weight="bold" text-anchor="middle" fill="#168A78">60.7</text>
+</g>
+<text x="829" y="561" font-family="Comic Sans MS" font-size="23" font-weight="normal" text-anchor="middle" fill="#203C52">Mature</text>
+<text x="829" y="590" font-family="Comic Sans MS" font-size="23" font-weight="normal" text-anchor="middle" fill="#203C52">harness</text>
+<g id="simple-to-evolved">
+<path d="M 632 419.3825 C 658 419.3825 652 327.486575 678 327.486575" fill="none" stroke="#3D7FA6" stroke-width="2.8" stroke-linecap="butt"/>
+<path d="M 668.0 332.486575 L 678 327.486575 L 668.0 322.486575 Z" fill="#3D7FA6" stroke="#3D7FA6" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M 749 266.5775 L 790 266.5775" fill="none" stroke="#D4615E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M 749 327.486575 L 790 327.486575" fill="none" stroke="#D4615E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M 771 297.0320375 L 771 269.5775" fill="none" stroke="#D4615E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 766.0 279.5775 L 771 269.5775 L 776.0 279.5775" fill="#D4615E" stroke="#D4615E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 771 297.0320375 L 771 324.486575" fill="none" stroke="#D4615E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 776.0 314.486575 L 771 324.486575 L 766.0 314.486575" fill="#D4615E" stroke="#D4615E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="c-recovery-and-regression">
+<text x="1182" y="133" font-family="Comic Sans MS" font-size="22.5" font-weight="normal" text-anchor="middle" fill="#203C52">Contribution to success rate (%)</text>
+<text x="1167" y="195" font-family="Comic Sans MS" font-size="20.5" font-weight="bold" text-anchor="middle" fill="#D4615E">Regression</text>
+<text x="1285" y="195" font-family="Comic Sans MS" font-size="20.5" font-weight="bold" text-anchor="middle" fill="#168A78">Recovery</text>
+<text x="1385" y="195" font-family="Comic Sans MS" font-size="23" font-weight="bold" text-anchor="middle" fill="#203C52">Net</text>
+<rect x="938" y="463" width="490" height="62" rx="7" fill="#EFF8F5" stroke="#EFF8F5" stroke-width="0"/>
+<path d="M 1349 215 L 1349 542" fill="none" stroke="#DFE9EC" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="947" y="268" font-family="Comic Sans MS" font-size="22" font-weight="normal" text-anchor="start" fill="#203C52">Meta-Harness</text>
+<rect x="1119.0265486725664" y="241" width="109.97345132743362" height="38" rx="2" fill="#D4615E" stroke="#D4615E" stroke-width="0"/>
+<rect x="1231" y="241" width="82.71681415929203" height="38" rx="2" fill="#168A78" stroke="#168A78" stroke-width="0"/>
+<text x="1174.5132743362833" y="268" font-family="Comic Sans MS" font-size="21.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">−16.8</text>
+<text x="1271.858407079646" y="268" font-family="Comic Sans MS" font-size="21.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">+12.7</text>
+<text x="1385" y="269" font-family="Comic Sans MS" font-size="26" font-weight="bold" text-anchor="middle" fill="#D4615E">−4.1</text>
+<text x="947" y="346" font-family="Comic Sans MS" font-size="22" font-weight="normal" text-anchor="start" fill="#203C52">Self-Harness</text>
+<rect x="1144.3362831858408" y="319" width="84.66371681415929" height="38" rx="2" fill="#D4615E" stroke="#D4615E" stroke-width="0"/>
+<rect x="1231" y="319" width="86.61061946902655" height="38" rx="2" fill="#168A78" stroke="#168A78" stroke-width="0"/>
+<text x="1187.1681415929204" y="346" font-family="Comic Sans MS" font-size="21.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">−13.0</text>
+<text x="1273.8053097345132" y="346" font-family="Comic Sans MS" font-size="21.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">+13.3</text>
+<text x="1385" y="347" font-family="Comic Sans MS" font-size="26" font-weight="bold" text-anchor="middle" fill="#168A78">+0.3</text>
+<text x="947" y="424" font-family="Comic Sans MS" font-size="22" font-weight="normal" text-anchor="start" fill="#203C52">RRSI</text>
+<rect x="1156.0176991150443" y="397" width="72.98230088495575" height="38" rx="2" fill="#D4615E" stroke="#D4615E" stroke-width="0"/>
+<rect x="1231" y="397" width="74.92920353982299" height="38" rx="2" fill="#168A78" stroke="#168A78" stroke-width="0"/>
+<text x="1193.0088495575221" y="424" font-family="Comic Sans MS" font-size="21.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">−11.2</text>
+<text x="1267.9646017699115" y="424" font-family="Comic Sans MS" font-size="21.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">+11.5</text>
+<text x="1385" y="425" font-family="Comic Sans MS" font-size="26" font-weight="bold" text-anchor="middle" fill="#168A78">+0.3</text>
+<text x="947" y="502" font-family="Comic Sans MS" font-size="22" font-weight="bold" text-anchor="start" fill="#168A78">TransHarness</text>
+<rect x="1165.7522123893805" y="475" width="63.24778761061947" height="38" rx="2" fill="#D4615E" stroke="#D4615E" stroke-width="0"/>
+<rect x="1231" y="475" width="84.66371681415929" height="38" rx="2" fill="#168A78" stroke="#168A78" stroke-width="0"/>
+<text x="1197.8761061946902" y="502" font-family="Comic Sans MS" font-size="21.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">−9.7</text>
+<text x="1272.8318584070796" y="502" font-family="Comic Sans MS" font-size="21.5" font-weight="bold" text-anchor="middle" fill="#FFFFFF">+13.0</text>
+<text x="1385" y="503" font-family="Comic Sans MS" font-size="26" font-weight="bold" text-anchor="middle" fill="#168A78">+3.2</text>
+<path d="M 1230 218 L 1230 542" fill="none" stroke="#203C52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1230" y="570" font-family="Comic Sans MS" font-size="21" font-weight="normal" text-anchor="middle" fill="#203C52">0</text>
+</g>
+</svg>
