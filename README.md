@@ -83,7 +83,7 @@ Policies that pass selection are written to `runs/evolution/bundle`.
 Choose any task in the DeepSWE checkout. The example below uses one target task and one attempt.
 
 ```bash
-git clone --depth 1 https://github.com/datacurve-ai/deep-swe.git data/deep-swe
+git clone --depth 1 -c core.autocrlf=false https://github.com/datacurve-ai/deep-swe.git data/deep-swe
 mkdir -p data/quickstart/deepswe
 TARGET_TASK=koota-query-predicates
 cp -a "data/deep-swe/tasks/$TARGET_TASK" data/quickstart/deepswe/
@@ -94,7 +94,7 @@ transharness-evaluate --harness mini-swe \
   --output runs/quickstart --attempts 1 --run
 ```
 
-The benchmark verifier score is written to `runs/quickstart/score.json`. For the paper protocol, use the full target benchmark and three attempts per task. See the [workflow guide](guides/workflow.md) and [configuration examples](guides/workflow.md#switch-models-or-harnesses).
+The benchmark verifier score is written to `runs/quickstart/score.json`. Keep shell scripts in LF format if you stage the tasks on Windows before transferring them to Linux. For the paper protocol, use the full target benchmark and three attempts per task. See the [workflow guide](guides/workflow.md) and [configuration examples](guides/workflow.md#switch-models-or-harnesses).
 
 ## Released Harnesses
 

@@ -18,7 +18,7 @@ from minisweagent.models.litellm_model import LitellmModel
 
 from transharness.runtime.adapter import Agent, Environment, ExtensibleLitellmModel, Model
 from transharness.runtime.api import ContractError, Effect, Plugin, Runtime, Tool
-from transharness.runtime.check import load_plugin, static_gate
+from transharness.runtime.check import load_plugin, replay, static_gate
 from transharness.runtime.bundle import ModuleBundle, load_bundle
 from transharness.runtime.api import SLOTS
 from transharness.runtime.trajectory import steps
@@ -72,6 +72,18 @@ def test_materialized_bundle_loads_fresh_plugin_and_rechecks_hash(tmp_path):
     patch.write_text(patch.read_text().replace("Review evidence.", "Changed evidence."))
     with pytest.raises(ContractError, match="hash"):
         bundle.runtime()
+
+
+@pytest.mark.parametrize(("settings", "submitted"), [({}, False), ({"exit_status": "Submitted"}, True)])
+def test_replay_accepts_archived_settings_without_terminal_status(tmp_path, settings, submitted):
+    trajectory = tmp_path / "trajectory.json"
+    trajectory.write_text(json.dumps({"schema_version": "ATIF-v1.7", "steps": []}))
+    trajectory.with_name("run-settings.json").write_text(json.dumps(settings))
+    patch = tmp_path / "patch.py"
+    patch.write_text('from transharness.runtime.api import Plugin\n'
+                     'def create():\n    return Plugin("example", "agent_loop", "Review evidence.")\n')
+
+    assert replay(trajectory, patch)["submit_observed"] is submitted
 
 
 def reply(*commands, text="analysis", reasoning="recorded reasoning"):

@@ -90,7 +90,7 @@ def replay(path: Path, patch: Path) -> dict:
         grouped.setdefault(entry["model_step"], []).append(entry)
     # The recorded terminal status is authoritative. It is not inferred from shell syntax.
     setting_path = path.resolve().parent / "run-settings.json"
-    terminal = json.loads(setting_path.read_text())["exit_status"] if setting_path.is_file() else None
+    terminal = json.loads(setting_path.read_text()).get("exit_status") if setting_path.is_file() else None
     submit_seen = terminal == "Submitted"
     for model_step, group in grouped.items():
         runtime.model_step = model_step
