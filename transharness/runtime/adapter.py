@@ -47,7 +47,7 @@ class Environment:
             runtime.activations.append({"plugin": plugin.name, "slot": "tools", "phase": "tool_execute",
                                         "model_step": runtime.model_step, "tool_step": len(runtime.history),
                                         "kind": "tool", "text": tool.description})
-            return result
+            return {"exception_info": "", **result}
         except Submitted:
             messages = runtime.messages("completion", runtime.event("before_submit", tool_step=runtime.action_step))
             if messages:
@@ -97,6 +97,18 @@ class Agent(InteractiveAgent):
                 self.add_messages(*runtime.messages("agent_loop", runtime.event("session_start")))
             self.add_messages(*runtime.messages("agent_loop", runtime.event("before_query")))
         return super().query()
+
+    def execute_actions(self, message: dict) -> list[dict]:
+        if self.evolution.extra_tools:
+            extra = message.get("extra", {})
+            # InteractiveAgent reads command for confirmation. Environment dispatches by tool_name.
+            actions = [
+                {**action, "command": f'{action["tool_name"]} {json.dumps(action["arguments"])}'}
+                if action.get("tool_name") in self.evolution.extra_tools else action
+                for action in extra.get("actions", [])
+            ]
+            message = {**message, "extra": {**extra, "actions": actions}}
+        return super().execute_actions(message)
 
 
 class ExtensibleLitellmModel(LitellmModel):

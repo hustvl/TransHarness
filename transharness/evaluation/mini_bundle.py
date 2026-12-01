@@ -5,7 +5,9 @@ import hashlib
 import json
 from pathlib import Path
 
-from transharness.runtime.adapter import Agent
+from minisweagent.models.litellm_model import LitellmModel
+
+from transharness.runtime.adapter import Agent, ExtensibleLitellmModel
 from transharness.runtime.api import ContractError, Runtime, SLOTS
 from transharness.runtime.check import load_plugin
 
@@ -34,7 +36,15 @@ def load_runtime(path: Path) -> Runtime:
 class BundleAgent(Agent):
     def __init__(self, model, env, *, bundle: str, **kwargs):
         self.bundle = bundle
-        super().__init__(model, env, runtime=load_runtime(Path(bundle)), **kwargs)
+        runtime = load_runtime(Path(bundle))
+        if runtime.extra_tools:
+            if isinstance(model, ExtensibleLitellmModel):
+                model.runtime = runtime
+            elif type(model) is LitellmModel:
+                model = ExtensibleLitellmModel(runtime=runtime, **model.config.model_dump())
+            else:
+                raise ValueError("Mini-SWE policies with additional tools require the LiteLLM model adapter")
+        super().__init__(model, env, runtime=runtime, **kwargs)
 
     def serialize(self, *extra_dicts) -> dict:
         record = {"info": {"mini_evo": {

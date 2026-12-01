@@ -29,7 +29,8 @@ def import_runs(job: Path, output: Path, tasks: Path, attempts: int = 3, *, harn
     records, prepared, counts, names = [], [], {}, set()
     for result_path in sorted(job.glob("*/result.json")):
         result = json.loads(result_path.read_text())
-        task, trial = result_task_name(result, expected), result["trial_name"]
+        task = result_task_name(result, expected, task_directory=task_directory)
+        trial = result["trial_name"]
         if task is None:
             raise ValueError(f"Task is outside the evolution set: {result.get('task_name')}")
         if trial in names or not trial or Path(trial).name != trial or "\\" in trial or trial in {".", ".."}:

@@ -103,9 +103,8 @@ def prepare(root: Path, pair_ids: list[str], *, selection: Path = SELECTION, arc
                 relative = Path(source["source_id"]) / Path(trial["trajectory"]).name.removesuffix(".trajectory.json")
                 _copy_run((selection / trial["trajectory"]).resolve(strict=True), root / "corpus" / relative, hashes, root)
                 runs[trial["trajectory"]] = "/corpus/" + (relative / "trajectory.json").as_posix()
-    index = [json.loads(line) for line in (archive / "index.jsonl").read_text().splitlines()]
-    if any("overlay_role" in r for r in index):
-        index = [r for r in index if r["overlay_role"] == "canonical"]
+    index = [json.loads(line) for line in (archive / "index.jsonl").read_text().splitlines() if line.strip()]
+    index = [r for r in index if r.get("overlay_role", "canonical") == "canonical"]
     valid = [r for r in index if not r.get("exception") and r["reward"] in (0, 1)]
     by_task = {}
     for record in valid:

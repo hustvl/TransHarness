@@ -3,6 +3,7 @@ import json
 import pytest
 
 from transharness.data.import_runs import import_runs
+from transharness.evaluate import summarize_job
 from transharness.evolution.pairing import prepare
 from transharness.evolution.session import prepare as prepare_construction
 
@@ -25,8 +26,23 @@ def test_runner_output_connects_to_construction(tmp_path, task, metadata, reposi
         (p / "agent/trajectory.json").write_text(json.dumps({"schema_version": "ATIF-v1.7", "steps": []}))
         (p / "agent/mini-swe-agent.trajectory.json").write_text(json.dumps({"info": {
             "config": {"agent": {}, "model": {"model_name": "example/model"}}, "exit_status": "Submitted"}}))
+    task_directory = tmp_path / "tasks"
+    other_directory = tmp_path / "other"
+    (task_directory / task).mkdir(parents=True)
+    (other_directory / task).mkdir(parents=True)
+    with pytest.raises(ValueError, match="outside the evolution set"):
+        import_runs(job, tmp_path / "wrong", tasks, task_directory=other_directory)
+    assert not (tmp_path / "wrong").exists()
+    assert summarize_job(job, 3, {task}, task_directory=other_directory)["scored"] == 0
+
     archive = tmp_path / "archive"
-    assert import_runs(job, archive, tasks)["trials"] == 3
+    assert import_runs(job, archive, tasks, task_directory=task_directory)["trials"] == 3
+    assert summarize_job(job, 3, {task}, task_directory=task_directory)["scored"] == 3
+    if namespace:
+        index = archive / "index.jsonl"
+        rows = [json.loads(line) for line in index.read_text().splitlines()]
+        del rows[0]["overlay_role"]
+        index.write_text("".join(json.dumps(row) + "\n" for row in rows))
     baseline = tmp_path / "baseline.json"
     baseline.write_text('{"model_config":{"model_name":"example/model"}}')
     selection = tmp_path / "pairs"

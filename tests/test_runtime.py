@@ -86,6 +86,29 @@ def test_replay_accepts_archived_settings_without_terminal_status(tmp_path, sett
     assert replay(trajectory, patch)["submit_observed"] is submitted
 
 
+@pytest.mark.parametrize(("result_ids", "exit_codes", "error"), [
+    (("b", "a"), [0, 1], None),
+    ((None, None), [1, 0], None),
+    (("b", "b"), None, "duplicate"),
+    (("b", None), None, "do not match"),
+    (("b", "c"), None, "do not match"),
+])
+def test_replay_matches_tool_results_to_calls(result_ids, exit_codes, error):
+    calls = [{"tool_call_id": call_id, "function_name": "bash", "arguments": {"command": command}}
+             for call_id, command in (("a", "true"), ("b", "false"))]
+    results = [{"content": json.dumps({"returncode": exit_code}), "source_call_id": call_id}
+               for call_id, exit_code in zip(result_ids, (1, 0), strict=True)]
+    if None not in result_ids:
+        results.insert(0, {"content": "additional feedback"})
+    trajectory = {"steps": [{"source": "agent", "step_id": 1, "tool_calls": calls,
+                             "observation": {"results": results}}]}
+    if error:
+        with pytest.raises(ValueError, match=error):
+            steps(trajectory)
+    else:
+        assert [(row["call_id"], row["returncode"]) for row in steps(trajectory)] == list(zip("ab", exit_codes))
+
+
 def reply(*commands, text="analysis", reasoning="recorded reasoning"):
     actions = [{"command": command, "tool_call_id": f"call-{i}"} for i, command in enumerate(commands)]
     return {"role": "assistant", "content": text, "reasoning_content": reasoning,
@@ -264,6 +287,61 @@ def test_extra_tool_schema_parsing_execution_and_formatting(monkeypatch, tmp_pat
     assert output["output"] == "hello"
     obs = model.format_observation_messages(result, [output])
     assert obs[0]["tool_call_id"] == "cap-1"
+
+
+def test_exported_mini_bundle_dispatches_custom_and_bash_tools(monkeypatch, tmp_path):
+    import litellm
+    from litellm import ModelResponse
+
+    from transharness.evaluation.export_bundle import export
+    from transharness.evaluation.mini_bundle import BundleAgent
+
+    source = tmp_path / "source"
+    source.mkdir()
+    plugin = source / "counter.py"
+    plugin.write_text('''from transharness.runtime.api import Plugin, Tool
+class Counter(Plugin):
+    def tools(self):
+        return (Tool(self.name, self.intervention, {"type": "object", "properties": {
+            "text": {"type": "string"}}, "required": ["text"]},
+            lambda args, shell: {"output": str(len(args["text"].split())), "returncode": 0}),)
+def create():
+    return Counter("count-words", "tools", "Count words.")
+''')
+    slots = {slot: [] for slot in SLOTS}
+    slots["tools"] = [plugin.name]
+    (source / "bundle.json").write_text(json.dumps({"harness": "mini-swe", "slots": slots,
+        "plugin_sha256": {plugin.name: hashlib.sha256(plugin.read_bytes()).hexdigest()}}))
+    output = tmp_path / "exported"
+    export(source, output)
+
+    calls = []
+
+    def tool_call(call_id, name, args):
+        return {"id": call_id, "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}
+
+    def complete(**kwargs):
+        calls.append(kwargs)
+        actions = [tool_call("count", "count-words", {"text": "one two"}),
+                   tool_call("shell", "bash", {"command": "printf shell"})] if len(calls) == 1 else [
+                   tool_call("submit", "bash", {"command": SUBMIT})]
+        return ModelResponse(choices=[{"message": {"role": "assistant", "content": "", "tool_calls": actions},
+                                      "finish_reason": "tool_calls"}])
+
+    monkeypatch.setattr(litellm, "completion", complete)
+    path = Path(__file__).resolve().parents[1] / "configs/evaluation/mini-swe.json"
+    options = json.loads(path.read_text())["agents"][0]
+    assert options["kwargs"]["model_class"] == "litellm"
+    model = LitellmModel(model_name=options["model_name"], model_kwargs=options["kwargs"]["model_kwargs"],
+                        cost_tracking="ignore_errors")
+    agent = BundleAgent(model, LocalEnvironment(cwd=str(tmp_path)), bundle=str(output / "bundle.json"), **CONFIG)
+    assert agent.run("Count these words.")["exit_status"] == "Submitted"
+    assert [entry["function"]["name"] for entry in calls[0]["tools"]] == ["bash", "count-words"]
+    assert calls[0]["extra_body"]["reasoning_effort"] == "max"
+    replies = {m["tool_call_id"]: m["content"] for m in calls[1]["messages"] if m["role"] == "tool"}
+    assert replies["count"] == "<returncode>0</returncode>\n<output>\n2</output>"
+    assert replies["shell"] == "<returncode>0</returncode>\n<output>\nshell</output>"
+    assert [row["phase"] for row in agent.evolution.activations] == ["tool_execute"]
 
 
 def test_h0_api_payload_preserves_reasoning_tools_and_thinking(monkeypatch):

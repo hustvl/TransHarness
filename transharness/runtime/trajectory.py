@@ -14,6 +14,22 @@ def read(path: Path) -> dict:
     return value
 
 
+def _paired_observations(calls, observations, step_id):
+    linked = [row for row in observations if row.get("source_call_id") is not None]
+    if not linked:
+        if len(observations) < len(calls):
+            raise ValueError(f"ATIF step {step_id}: missing tool observations")
+        return zip(calls, observations)
+
+    call_ids = [call["tool_call_id"] for call in calls]
+    by_id = {row["source_call_id"]: row for row in linked}
+    if len(by_id) != len(linked) or len(set(call_ids)) != len(call_ids):
+        raise ValueError(f"ATIF step {step_id}: duplicate tool call or observation ID")
+    if set(call_ids) != by_id.keys():
+        raise ValueError(f"ATIF step {step_id}: tool observations do not match call IDs")
+    return ((call, by_id[call["tool_call_id"]]) for call in calls)
+
+
 def steps(trajectory: dict) -> list[dict]:
     out = []
     model_step = 0
@@ -22,9 +38,7 @@ def steps(trajectory: dict) -> list[dict]:
             continue
         calls = message.get("tool_calls") or []
         observations = (message.get("observation") or {}).get("results") or []
-        if len(observations) < len(calls):
-            raise ValueError(f"ATIF step {message['step_id']}: missing tool observations")
-        for call, observation in zip(calls, observations):
+        for call, observation in _paired_observations(calls, observations, message["step_id"]):
             content = observation["content"]
             result = json.loads(content)
             if not isinstance(result, dict) or "returncode" not in result:
