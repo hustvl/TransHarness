@@ -14,6 +14,8 @@
   <a href="https://arxiv.org/abs/2611.33757"><img src="https://img.shields.io/badge/arXiv-2611.33757-b31b1b?logo=arxiv&amp;logoColor=white" alt="arXiv:2611.33757"></a>
   <a href="https://hustvl.github.io/TransHarness/"><img src="https://img.shields.io/badge/Project%20Page-Visit-475569" alt="Project page"></a>
   <a href="https://huggingface.co/datasets/hustvl/TransHarness"><img src="https://img.shields.io/badge/Hugging%20Face-Evolution%20Set-FFD21E?logo=huggingface&amp;logoColor=FFD21E&amp;labelColor=30363D" alt="Hugging Face evolution set"></a>
+  <a href="https://paperswithcode.co/api/v1/papers/2611.33757/leaderboard-badge-link?eval=51445"><img src="https://paperswithcode.co/api/v1/papers/2611.33757/leaderboard-badge.svg?eval=51445&amp;live=1" height="20" alt="Papers with Code: live ranking on Terminal Bench 2.1"></a>
+  <a href="https://paperswithcode.co/api/v1/papers/2611.33757/leaderboard-badge-link?eval=51444"><img src="https://paperswithcode.co/api/v1/papers/2611.33757/leaderboard-badge.svg?eval=51444&amp;live=1" height="20" alt="Papers with Code: live ranking on DeepSWE"></a>
 </p>
 
 ## News
